@@ -1,0 +1,501 @@
+[{
+   "id": "52222032",
+  "kvoeficient": 1,
+  "odpoved": "CREATE TABLE Relations (\n    id INT,\n    value INT,\n    idRelation INT,\n    PRIMARY KEY (id, value, idRelation)\n);"
+},
+{
+  "id": "17407481",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE MyTable (\n    Id INT NOT NULL PRIMARY KEY,\n    Created DATETIME NOT NULL\n);"
+},
+  {
+    "id": "55718971",
+    "kvoeficient": "1",
+    "odpoved": "CREATE TABLE ProcedureCodeTable (\n    ProcedureID INT NOT NULL PRIMARY KEY,\n    ProcedureName NVARCHAR(255) NOT NULL,\n    ProcedureDefinition NVARCHAR(MAX) NOT NULL\n);"
+  },
+  {
+    "id": "42755248",
+    "kvoeficient": "1",
+    "odpoved": "CREATE TABLE Products (\n    ProductID INT NOT NULL PRIMARY KEY,\n    ProductName NVARCHAR(40) NOT NULL,\n    UnitPrice MONEY NOT NULL\n);"
+  },
+  {
+    "id": "21510915",
+    "kvoeficient": "1",
+    "odpoved": "CREATE TABLE members (\n    id INT NOT NULL PRIMARY KEY\n);\n\nCREATE TABLE sells (\n    id INT NOT NULL PRIMARY KEY,\n    idmember INT NOT NULL,\n    qtty INT,\n    price DECIMAL(10, 2),\n    FOREIGN KEY (idmember) REFERENCES members(id)\n);\n\nCREATE TABLE groups (\n    id INT NOT NULL PRIMARY KEY,\n    idmember INT NOT NULL,\n    FOREIGN KEY (idmember) REFERENCES members(id)\n);\n\nCREATE TABLE friends (\n    id INT NOT NULL PRIMARY KEY,\n    idmember INT NOT NULL,\n    FOREIGN KEY (idmember) REFERENCES members(id)\n);"
+  },
+  {
+    "id": "19774446",
+    "kvoeficient": "1",
+    "odpoved": "CREATE TABLE Team_table (\n    name1 VARCHAR(200) NOT NULL,\n    name2 VARCHAR(200) NOT NULL,\n    result1 INT NULL,\n    result2 INT NULL\n);"
+  },
+  {
+    "id": "35411644",
+    "kvoeficient": "1",
+    "odpoved": "CREATE TABLE Prices (\n    PriceList VARCHAR(50) NOT NULL,\n    ItemCode VARCHAR(50) NOT NULL,\n    DiscountLine INT NOT NULL,\n    Amount DECIMAL(10, 2) NOT NULL,\n    Price DECIMAL(10, 2) NOT NULL\n);\n\nCREATE TABLE Customer (\n    CardCode VARCHAR(50) NOT NULL,\n    CardName VARCHAR(100) NOT NULL,\n    ListNum INT NOT NULL\n);"
+  },
+  {
+    "id": "12059759",
+    "kvoeficient": "1",
+    "odpoved": "CREATE TABLE mails (\n    id INT NOT NULL PRIMARY KEY,\n    user_id INT NOT NULL FOREIGN KEY,\n    date DATE NOT NULL\n);\n\nCREATE TABLE calls (\n    id INT NOT NULL PRIMARY KEY,\n    user_id INT NOT NULL FOREIGN KEY,\n    date DATE NOT NULL\n);"
+  },
+  {
+    "id": "54921638",
+    "kvoeficient": "1",
+    "odpoved": "CREATE TABLE i_import_general_timers (\n    Product_ID INT NOT NULL,\n    Date_Time DATETIME NOT NULL,\n    ulTotBoardCycleTime INT NOT NULL,\n    ulBestBoardCycleTime INT NOT NULL,\n    ulBoardCycleCount INT NOT NULL,\n    ulWaitingForOperator INT NOT NULL,\n    ulProductionTime INT NOT NULL\n);"
+  },
+  {
+    "id": "61251045",
+    "kvoeficient": "1",
+    "odpoved": "CREATE TABLE PaymentDetails (\n    Id INT NOT NULL,\n    Amount DECIMAL(10, 2) NOT NULL\n);"
+  },
+  {
+  "id": "53651187",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE mytable (\n    id INT NOT NULL PRIMARY KEY,\n    datecolumn DATETIME NOT NULL\n);"
+},
+{
+  "id": "9377772",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE request (\n    ID INT NOT NULL PRIMARY KEY,\n    ACTION VARCHAR2(100) NOT NULL,\n    RECEIVED_TS DATE NOT NULL\n);\n\nCREATE TABLE reply (\n    ID INT NOT NULL,\n    TARGET_ID INT,\n    RECEIVED_TS DATE NOT NULL,\n    FOREIGN KEY (ID) REFERENCES request(ID)\n);"
+},
+{
+  "id": "2843014",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE rate (\n    node_id INT NOT NULL,\n    amount DECIMAL(10,2) NOT NULL\n);"
+},
+{
+  "id": "40988699",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE tblStudent (\n    studentid INT NOT NULL PRIMARY KEY,\n    deptID INT NOT NULL\n);\n\nCREATE TABLE tblTranscript (\n    studentid INT NOT NULL,\n    grade DECIMAL(3,2) NOT NULL,\n    FOREIGN KEY (studentid) REFERENCES tblStudent(studentid)\n);"
+},
+{
+  "id": "62090292",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE customers (\n    customer_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,\n    email VARCHAR(255) NOT NULL,\n    first_name VARCHAR(100),\n    last_name VARCHAR(100),\n    phone VARCHAR(20),\n    address VARCHAR(255)\n);"
+},
+  {
+  "id": "44675830",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE SourceTable (\n    id NUMBER NOT NULL,\n    col1 VARCHAR2(100),\n    col2 DATE,\n    CONSTRAINT pk_SourceTable PRIMARY KEY (id)\n);\n\nCREATE TABLE TargetTable (\n    id NUMBER NOT NULL,\n    col1 VARCHAR2(100),\n    col2 DATE,\n    CONSTRAINT pk_TargetTable PRIMARY KEY (id)\n);"
+},
+{
+  "id": "40110149",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE FilesTxt (\n    FileID INT NOT NULL PRIMARY KEY,\n    FileName VARCHAR(255) NOT NULL\n);\n\nCREATE TABLE FileData (\n    DataID INT NOT NULL PRIMARY KEY,\n    FileID INT NOT NULL,\n    RowNumber INT NOT NULL,\n    DataLine TEXT NOT NULL,\n    FOREIGN KEY (FileID) REFERENCES FilesTxt(FileID)\n);"
+},
+{
+  "id": "27935602",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE myTable (\n    id INT NOT NULL PRIMARY KEY,\n    data VARCHAR(255) NOT NULL\n);"
+},
+{
+  "id": "51378199",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE kliendid (\n    id INT NOT NULL AUTO_INCREMENT,\n    name VARCHAR(255) NOT NULL,\n    email VARCHAR(255) NOT NULL,\n    uudiskiri INT NOT NULL,\n    PRIMARY KEY (id)\n);"
+},
+{
+  "id": "32206242",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE resultengine (\n    id INT NOT NULL PRIMARY KEY,\n    date DATE NOT NULL,\n    result CHAR(1) NOT NULL,\n    gf INT NOT NULL,\n    ga INT NOT NULL,\n    type VARCHAR(50) NOT NULL,\n    compfull VARCHAR(100) NOT NULL\n);"
+},
+{
+  "id": "31186536",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Sheet1 (\n    id INT NOT NULL AUTO_INCREMENT,\n    TOOLING_DATA_SHEET VARCHAR(255) NOT NULL,\n    CUTTING_TOOL VARCHAR(255) NOT NULL,\n    PRIMARY KEY (id)\n);\n\nCREATE TABLE ENT_ITEM_MASTER (\n    ITEM_KEY INT NOT NULL,\n    ITEM_CODE VARCHAR(255) NOT NULL,\n    USER_LAST_MODIFIED DATETIME,\n    PRIMARY KEY (ITEM_KEY)\n);\n\nCREATE TABLE ENT_LINK_OBJECTS (\n    id INT NOT NULL AUTO_INCREMENT,\n    OBJ_NAME VARCHAR(255) NOT NULL,\n    ENTITY_KEY INT NOT NULL,\n    PRIMARY KEY (id),\n    FOREIGN KEY (ENTITY_KEY) REFERENCES ENT_ITEM_MASTER(ITEM_KEY)\n);"
+},
+{
+  "id": "40730501",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE my_object_times (\n    id SERIAL PRIMARY KEY,\n    name TEXT NOT NULL,\n    my_object_id INT NOT NULL\n);"
+},
+{
+  "id": "74885462",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE store_blog (\n    id SERIAL PRIMARY KEY,\n    post TEXT NOT NULL\n);"
+},
+{
+  "id": "23226485",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Country (\n    CountryID INT NOT NULL,\n    CountryName VARCHAR(50) NOT NULL,\n    PRIMARY KEY (CountryID)\n);\n\nCREATE TABLE Person (\n    PersonID INT NOT NULL,\n    Name VARCHAR(50) NOT NULL,\n    Age INT,\n    Gender CHAR(1),\n    Email VARCHAR(50),\n    CountryID INT NOT NULL,\n    PRIMARY KEY (PersonID),\n    FOREIGN KEY (CountryID) REFERENCES Country(CountryID)\n);"
+},
+{
+  "id": "9474122",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE DemandeConge (\n    UserId INT NOT NULL,\n    DateDebutDemande DATE NOT NULL,\n    DateFinDemande DATE NOT NULL,\n    TypeConge VARCHAR(50) NOT NULL\n);\n\nCREATE TABLE CongeAccept (\n    UserId INT NOT NULL,\n    DateDebut DATE NOT NULL,\n    DateFin DATE NOT NULL,\n    TypeConge VARCHAR(50) NOT NULL\n);"
+},
+{
+  "id": "34805863",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Strings (\n    id INT NOT NULL PRIMARY KEY,\n    input_string VARCHAR(500) NOT NULL,\n    output_string VARCHAR(500) NULL\n);"
+},
+  {
+  "id": "37581210",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE student_data (\n    user_id INT NOT NULL PRIMARY KEY,\n    problem_solving INT,\n    math_understanding INT,\n    cs_understanding INT,\n    math_useful INT,\n    cs_useful INT,\n    math_ava INT,\n    cs_ava INT,\n    assigment_start DATE,\n    assigment_submit DATE,\n    travel_time INT,\n    stress INT,\n    assigment_when DATE,\n    full_part VARCHAR(10),\n    pair_programming INT,\n    attending_class INT,\n    attending_labs INT,\n    attending_tutorials INT,\n    extra_reading INT,\n    p_progamming INT,\n    q_cs INT,\n    q_maths INT,\n    procrastinating_assigments INT,\n    procrastinating_studying INT,\n    long INT,\n    often_comp INT,\n    gaming INT,\n    research INT,\n    doc INT,\n    music INT,\n    vid INT,\n    fix INT,\n    social INT\n);"
+},
+{
+  "id": "39367558",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE price_list (\n    id_price INT NOT NULL,\n    price_name VARCHAR(50) NOT NULL,\n    PRIMARY KEY (id_price)\n);\n\nCREATE TABLE basic_price (\n    id_product INT NOT NULL,\n    basic_price DECIMAL(10,2) NOT NULL,\n    PRIMARY KEY (id_product)\n);\n\nCREATE TABLE margin_price (\n    id_price INT NOT NULL,\n    id_product INT NOT NULL,\n    margin_price DECIMAL(10,2) NOT NULL,\n    PRIMARY KEY (id_price, id_product),\n    FOREIGN KEY (id_price) REFERENCES price_list(id_price),\n    FOREIGN KEY (id_product) REFERENCES basic_price(id_product)\n);"
+},
+{
+  "id": "45553102",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE EnergyUsageData (\n    ServicePointID INT NOT NULL,\n    EndTime DATETIME NOT NULL,\n    EnergyUsage INT NOT NULL,\n    PRIMARY KEY (ServicePointID, EndTime)\n);"
+},
+{
+  "id": "14154400",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE reservation (\n    id INT NOT NULL PRIMARY KEY,\n    tx_id INT,\n    tx_date DATETIME,\n    bx_date DATETIME,\n    method INT,\n    theater_id INT,\n    showtime_id INT,\n    category_id INT,\n    amount DECIMAL(10,2),\n    fname VARCHAR(100),\n    status VARCHAR(50),\n    mobile VARCHAR(50)\n);\n\nCREATE TABLE tracker (\n    id INT NOT NULL AUTO_INCREMENT,\n    reservation_id INT NOT NULL,\n    user_id INT NOT NULL,\n    method INT NOT NULL,\n    type INT NOT NULL,\n    duplicate TINYINT NOT NULL,\n    resolved TINYINT NOT NULL,\n    issue_date DATETIME,\n    PRIMARY KEY (id),\n    INDEX idx_reservation_id (reservation_id),\n    INDEX idx_user_id (user_id),\n    INDEX idx_method_type (method, type),\n    INDEX idx_resolved (resolved)\n);\n\nCREATE TABLE users (\n    id INT NOT NULL PRIMARY KEY,\n    username VARCHAR(100) NOT NULL\n);"
+},
+{
+  "id": "23553887",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE messages (\n    messageid VARCHAR(200) NOT NULL,\n    senderaliasid INT NOT NULL,\n    referenceid VARCHAR(200) DEFAULT NULL,\n    recipaliasid INT,\n    datetime TIMESTAMP(2) WITH TIME ZONE NOT NULL,\n    subject VARCHAR(512) NOT NULL,\n    body TEXT NOT NULL,\n    listid INT,\n    PRIMARY KEY (messageid)\n);\n\nCREATE INDEX messages_datetime_idx ON messages(datetime);\nCREATE INDEX recipaliasid_idx ON messages(recipaliasid);\nCREATE INDEX referenceid_idx ON messages(referenceid);\nCREATE INDEX senderaliasid_idx ON messages(senderaliasid);\n\nALTER TABLE messages\n    ADD CONSTRAINT messages_listid_fkey FOREIGN KEY (listid) REFERENCES lists(listid);\n\nALTER TABLE messages\n    ADD CONSTRAINT messages_recip_fkey FOREIGN KEY (recipaliasid, listid) REFERENCES aliases(aliasid, listid);\n\nALTER TABLE messages\n    ADD CONSTRAINT messages_sender_fkey FOREIGN KEY (senderaliasid, listid) REFERENCES aliases(aliasid, listid);"
+},
+{
+  "id": "3584688",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE tblCMOEncounterHeader (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    submitter_organization_id INT NOT NULL,\n    submission_date DATETIME NOT NULL,\n    begin_posting_date DATETIME NOT NULL,\n    end_posting_date DATETIME NOT NULL,\n    number_of_records_transmitted INT NOT NULL\n);"
+},
+{
+  "id": "52082076",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE wc_hired_interns_fa (\n    pi_candidate_num NUMBER NOT NULL,\n    parent_pi_number NUMBER,\n    associate_name VARCHAR2(100),\n    PRIMARY KEY (pi_candidate_num)\n);\n\nCREATE TABLE wc_application_event_f (\n    event_id NUMBER GENERATED BY DEFAULT AS IDENTITY,\n    pi_candidate_num NUMBER NOT NULL,\n    job_info_row_wid NUMBER NOT NULL,\n    pi_his_itm_app_trk_creation_dt TIMESTAMP NOT NULL,\n    pi_his_itm_app_trk_sts_name VARCHAR2(50) NOT NULL,\n    pi_his_itm_app_trk_step_name VARCHAR2(50) NOT NULL,\n    contest_number NUMBER,\n    PRIMARY KEY (event_id)\n);\n\nCREATE TABLE wc_job_information_d (\n    row_wid NUMBER NOT NULL,\n    job_family_name VARCHAR2(100),\n    organization_name VARCHAR2(100),\n    title VARCHAR2(255),\n    PRIMARY KEY (row_wid)\n);"
+},
+{
+  "id": "68185841",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE my_table (\n    id INT NOT NULL PRIMARY KEY,\n    typeA INT NOT NULL,\n    typeB INT NOT NULL,\n    typeC INT NOT NULL\n);"
+},
+{
+  "id": "69282959",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE GoalEntry (\n    goal_id INTEGER PRIMARY KEY,\n    goal_name TEXT NOT NULL,\n    goal_parent TEXT\n);"
+},
+{
+  "id": "51135254",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE report_template (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    template_name VARCHAR(255),\n    from_table VARCHAR(255) NOT NULL,\n    created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE report_filter (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    template_id INT NOT NULL,\n    filter_type VARCHAR(50) NOT NULL,\n    table_name VARCHAR(255),\n    field VARCHAR(255),\n    condition VARCHAR(50),\n    lhs_function VARCHAR(50),\n    rhs_function VARCHAR(50),\n    value VARCHAR(255),\n    values_list TEXT,\n    lhs_filter_id INT,\n    rhs_filter_id INT,\n    joiner_condition VARCHAR(10),\n    FOREIGN KEY (template_id) REFERENCES report_template(id)\n);\n\nCREATE TABLE report_select (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    template_id INT NOT NULL,\n    table_name VARCHAR(255) NOT NULL,\n    field VARCHAR(255) NOT NULL,\n    function VARCHAR(50),\n    FOREIGN KEY (template_id) REFERENCES report_template(id)\n);\n\nCREATE TABLE report_join (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    template_id INT NOT NULL,\n    join_type VARCHAR(50) NOT NULL,\n    table_name VARCHAR(255) NOT NULL,\n    on_clause TEXT,\n    FOREIGN KEY (template_id) REFERENCES report_template(id)\n);"
+},
+{
+  "id": "41003510",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE option_table (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    option_name VARCHAR(100) NOT NULL,\n    prerequisite VARCHAR(255) DEFAULT NULL\n);\n\nCREATE TABLE option_relation (\n    relation_key VARCHAR(10) NOT NULL,\n    parent_option VARCHAR(100) NOT NULL,\n    child_option VARCHAR(100) NOT NULL,\n    PRIMARY KEY (relation_key, parent_option, child_option)\n);"
+},
+{
+  "id": "3914161",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE tab (\n    id INT NOT NULL PRIMARY KEY,\n    DatePerformed DATETIME NOT NULL,\n    AnalysisData VARCHAR(100) NOT NULL\n);"
+},
+{
+  "id": "38228017",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE CommPrices (\n    id INT NOT NULL PRIMARY KEY,\n    Commodity VARCHAR(50) NOT NULL,\n    Price DECIMAL(10,2) NOT NULL,\n    DateComm DATE NOT NULL\n);"
+},
+{
+  "id": "54082599",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE thread_subscription (\n    profile_id INTEGER REFERENCES profile(id),\n    thread_id INTEGER REFERENCES thread(id),\n    UNIQUE(profile_id, thread_id)\n);"
+},
+{
+  "id": "41700423",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE transaction (\n    id INT NOT NULL PRIMARY KEY,\n    memo VARCHAR(1000)\n);"
+},
+{
+  "id": "5426408",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE table_a (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    session_id VARCHAR(100) NOT NULL,\n    field_to_update VARCHAR(100)\n);\n\nCREATE TABLE table_b (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    session_id VARCHAR(100) NOT NULL,\n    some_data VARCHAR(255)\n);"
+},
+{
+  "id": "18498038",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Car (\n    Id UNIQUEIDENTIFIER NOT NULL PRIMARY KEY NONCLUSTERED,\n    Name NVARCHAR(100) NOT NULL\n);"
+},
+{
+  "id": "42216467",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE events (\n    ID VARCHAR(10) NOT NULL,\n    Event VARCHAR(10) NOT NULL\n);"
+},
+{
+  "id": "43799772",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE users (\n    id INT NOT NULL PRIMARY KEY,\n    userID INT NOT NULL,\n    name VARCHAR(100) NOT NULL,\n    postcode VARCHAR(50)\n);\n\nCREATE TABLE user_keys (\n    id INT NOT NULL PRIMARY KEY,\n    userID INT NOT NULL,\n    keyID INT NOT NULL,\n    val INT NOT NULL,\n    FOREIGN KEY (userID) REFERENCES users(userID)\n);"
+},
+{
+  "id": "37847374",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE events (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    post_id INT NOT NULL,\n    table_code INT NOT NULL,\n    other_id INT NOT NULL,\n    user_id INT NOT NULL,\n    author_id INT NOT NULL,\n    date_time INT NOT NULL\n);"
+},
+{
+  "id": "51642771",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE MY_TABLE (\n    LINE_ID INT NOT NULL,\n    LINE_ORDER INT NOT NULL,\n    LINE_TX DECIMAL(10,2),\n    AMOUNT DECIMAL(10,2),\n    PRIMARY KEY (LINE_ID, LINE_ORDER)\n);"
+},
+{
+  "id": "40558095",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE #SlotsTable (\n    PID INT NOT NULL,\n    CONTACT_DATE DATE NOT NULL,\n    SLOT_BEGIN_TIME DATETIME NOT NULL,\n    SLOT_END_TIME DATETIME NOT NULL\n);\n\nCREATE TABLE #VisitsTable (\n    PID INT NOT NULL,\n    NumEncCompleted INT,\n    NumEncScheduled INT\n);\n\nCREATE TABLE #ARPB (\n    PID INT NOT NULL,\n    PNAME VARCHAR(100) NOT NULL,\n    PTYPE VARCHAR(50) NOT NULL,\n    SERVICE_DATE DATE NOT NULL\n);"
+},
+{
+  "id": "36647824",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE STM_VOLUME_AGGR (\n    PDRA NUMBER NOT NULL,\n    COD_DISTRIBUTORE_STARGAS NUMBER NOT NULL,\n    ANNOMESE_RIF NUMBER NOT NULL,\n    COD_ANAGR_PROV NUMBER NOT NULL\n);"
+},
+{
+  "id": "14355807",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Booking (\n    VMID INT NOT NULL PRIMARY KEY\n);"
+},
+{
+  "id": "44514292",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE EMP (\n    BEGDATE VARCHAR2(14) NOT NULL\n);\n\nCREATE OR REPLACE VIEW V_EMP AS\nSELECT SUBSTR(BEGDATE, 1, 4) AS ANNEE,\n       CASE\n         WHEN SUBSTR(BEGDATE, 5, 2) IN ('01', '02', '03', '04') THEN 'sem1'\n         WHEN SUBSTR(BEGDATE, 5, 2) IN ('05', '06', '07', '08') THEN 'sem2'\n         WHEN SUBSTR(BEGDATE, 5, 2) IN ('09', '10', '11', '12') THEN 'sem3'\n       END AS SEMESTER\nFROM EMP;"
+},
+{
+  "id": "13907857",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE stock (\n    itemid INT NOT NULL,\n    date TIMESTAMP NOT NULL,\n    lastcost DECIMAL(18,4) NOT NULL,\n    year INT NOT NULL,\n    month INT NOT NULL,\n    PRIMARY KEY (itemid, date)\n);"
+},
+{
+  "id": "58625400",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE table1 (\n    id VARCHAR(20) NOT NULL,\n    val VARCHAR(100) NOT NULL\n);"
+},
+{
+  "id": "43061292",
+  "kvoeficient": "0",
+  "odpoved": "Nelze vytvořit schéma"
+},
+{
+  "id": "35306259",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Sales (\n    SoldDatetime DATETIME NOT NULL,\n    Qty INT NOT NULL\n);"
+},
+{
+  "id": "66963347",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE table1 (\n    trd_nbr INT NOT NULL,\n    [date] DATETIME NOT NULL,\n    txn_typ CHAR(1) NOT NULL,\n    amount DECIMAL(18,2) NOT NULL\n);"
+},
+{
+  "id": "64781421",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE price_table_2020 (\n    product VARCHAR(50) NOT NULL,\n    price DECIMAL(10,2) NOT NULL,\n    product_description VARCHAR(255),\n    PRIMARY KEY (product)\n);\n\nCREATE TABLE price_table_2019 (\n    product VARCHAR(50) NOT NULL,\n    price DECIMAL(10,2) NOT NULL,\n    product_description VARCHAR(255),\n    PRIMARY KEY (product)\n);\n\nCREATE TABLE price_table_2018 (\n    product VARCHAR(50) NOT NULL,\n    price DECIMAL(10,2) NOT NULL,\n    product_description VARCHAR(255),\n    PRIMARY KEY (product)\n);\n\nCREATE TABLE product (\n    product VARCHAR(50) NOT NULL PRIMARY KEY,\n    invoice_year INT NOT NULL\n);"
+},
+{
+  "id": "73649318",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE my_table (\n    id1 VARCHAR(10) NOT NULL,\n    id2 VARCHAR(10) NOT NULL,\n    amount DECIMAL(10,2) NOT NULL\n);"
+},
+{
+  "id": "61590370",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Menu (\n    ItemID INT NOT NULL PRIMARY KEY,\n    ItemName VARCHAR(50) NOT NULL,\n    ItemType VARCHAR(50),\n    Original_Price MONEY,\n    Retail_Price MONEY,\n    MonthlySales INT,\n    YearlySales INT\n);"
+},
+{
+  "id": "64077159",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE menu_category (\n    id INT NOT NULL AUTO_INCREMENT,\n    name VARCHAR(255) NOT NULL,\n    description VARCHAR(255) NOT NULL,\n    image VARCHAR(255) NOT NULL,\n    PRIMARY KEY (id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8;\n\nCREATE TABLE menu_items (\n    id INT NOT NULL AUTO_INCREMENT,\n    id_category INT DEFAULT NULL,\n    item_name VARCHAR(255) DEFAULT NULL,\n    small_description VARCHAR(255) DEFAULT NULL,\n    description VARCHAR(255) DEFAULT NULL,\n    price DECIMAL(10,2) DEFAULT NULL,\n    rating DECIMAL(10,2) DEFAULT NULL,\n    image VARCHAR(255) DEFAULT NULL,\n    PRIMARY KEY (id),\n    FOREIGN KEY (id_category) REFERENCES menu_category(id)\n);"
+},
+{
+  "id": "12100956",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE players (\n    id INT NOT NULL AUTO_INCREMENT,\n    name VARCHAR(100) NOT NULL,\n    image VARCHAR(255),\n    PRIMARY KEY (id)\n);\n\nCREATE TABLE batsmen (\n    id INT NOT NULL AUTO_INCREMENT,\n    player_id INT NOT NULL,\n    league_id INT NOT NULL,\n    fours INT,\n    name VARCHAR(100),\n    siz INT,\n    ave DECIMAL(10,2),\n    batsmenViaLeagues INT,\n    match INT,\n    bestf INT,\n    fifty INT,\n    hights INT,\n    hundred INT,\n    innings INT,\n    nout INT,\n    runs INT,\n    sr DECIMAL(10,2),\n    zero INT,\n    PRIMARY KEY (id),\n    FOREIGN KEY (player_id) REFERENCES players(id)\n);"
+},
+{
+  "id": "9189158",
+  "kvoeficient": "0",
+  "odpoved": "Nelze vytvořit schéma"
+},
+{
+  "id": "63360087",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE ExcelSource (\n    Teacher VARCHAR(255)\n);"
+},
+{
+  "id": "29042351",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Customers (\n    id INT NOT NULL PRIMARY KEY,\n    FC VARCHAR(50) NOT NULL,\n    Address1 VARCHAR(255),\n    StatusType VARCHAR(10) NOT NULL\n);"
+},
+{
+  "id": "48161056",
+  "kvoeficient": "0",
+  "odpoved": "Nelze vytvořit schéma"
+},
+{
+  "id": "15106247",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE DUMMY_1 (\n    row_id INT NOT NULL,\n    aggregator VARCHAR(255) NOT NULL\n);"
+},
+{
+  "id": "21292469",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE AtdRecord (\n    EmplID INT NOT NULL,\n    RecTime DATETIME NOT NULL,\n    RecDate DATE NOT NULL\n);\n\nCREATE TABLE HrEmployee (\n    EmplID INT NOT NULL PRIMARY KEY,\n    EmplName VARCHAR(100) NOT NULL\n);"
+},
+{
+  "id": "67717349",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE employee (\n    employee_id INT NOT NULL AUTO_INCREMENT,\n    name VARCHAR(100) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    PRIMARY KEY (employee_id)\n);\n\nCREATE TABLE education (\n    edu_id INT NOT NULL AUTO_INCREMENT,\n    edu_name VARCHAR(100) NOT NULL,\n    PRIMARY KEY (edu_id)\n);\n\nCREATE TABLE employee_has_edu (\n    employee_id INT NOT NULL,\n    edu_id INT NOT NULL,\n    PRIMARY KEY (employee_id, edu_id),\n    FOREIGN KEY (employee_id) REFERENCES employee(employee_id),\n    FOREIGN KEY (edu_id) REFERENCES education(edu_id)\n);"
+},
+{
+  "id": "67514765",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Submissions (\n    id INT NOT NULL AUTO_INCREMENT,\n    Created DATETIME NOT NULL,\n    Offer VARCHAR(50) NOT NULL,\n    Type VARCHAR(50) NOT NULL,\n    PRIMARY KEY (id)\n);"
+},
+{
+  "id": "17350910",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Product (\n    id INT NOT NULL PRIMARY KEY,\n    name VARCHAR(255) NOT NULL,\n    categoryID INT NOT NULL\n);"
+},
+{
+  "id": "44294638",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE TableY (\n    ColumnX VARCHAR2(100) NOT NULL,\n    Column1 VARCHAR2(100),\n    Column2 VARCHAR2(100),\n    ColumnN VARCHAR2(100)\n);"
+},
+{
+  "id": "37569849",
+  "kvoeficient": "0",
+  "odpoved": "Nelze vytvořit schéma"
+},
+{
+  "id": "4584020",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Blog (\n    id INT NOT NULL AUTO_INCREMENT,\n    name VARCHAR(255) NOT NULL,\n    PRIMARY KEY (id)\n);\n\nCREATE TABLE User (\n    id INT NOT NULL AUTO_INCREMENT,\n    username VARCHAR(255) NOT NULL,\n    PRIMARY KEY (id)\n);\n\nCREATE TABLE Article (\n    id INT NOT NULL AUTO_INCREMENT,\n    name VARCHAR(255) NOT NULL,\n    blog_id INT NOT NULL,\n    creator_id INT NOT NULL,\n    PRIMARY KEY (id),\n    FOREIGN KEY (blog_id) REFERENCES Blog(id),\n    FOREIGN KEY (creator_id) REFERENCES User(id)\n);"
+},
+{
+  "id": "43197696",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE custom_field_data (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    original_value VARCHAR(255) NOT NULL,\n    transformed_value VARCHAR(255)\n);"
+},
+{
+  "id": "62668945",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Food (\n    foodId BIGINT NOT NULL PRIMARY KEY,\n    name VARCHAR(255),\n    calorie DOUBLE,\n    FOOD_TYPE VARCHAR(50) NOT NULL\n);\n\n-- Grain and Vegetable are stored in the same table using single table inheritance."
+},
+{
+  "id": "68953488",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE arete_sheet (\n    id INTEGER NOT NULL PRIMARY KEY,\n    sheet TEXT NOT NULL,\n    version INTEGER NOT NULL\n);\n\nCREATE TABLE arete_sheet_paragraph (\n    id INTEGER NOT NULL PRIMARY KEY,\n    arete_sheet_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    FOREIGN KEY (arete_sheet_id) REFERENCES arete_sheet(id)\n);\n\nCREATE TABLE arete_sheet_form (\n    id INTEGER NOT NULL PRIMARY KEY,\n    arete_sheet_paragraph_id INTEGER NOT NULL,\n    fieldType TEXT NOT NULL,\n    cell TEXT,\n    label TEXT,\n    FOREIGN KEY (arete_sheet_paragraph_id) REFERENCES arete_sheet_paragraph(id)\n);"
+},
+{
+  "id": "46193198",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE OldTable (\n    Description NVARCHAR(4000) NOT NULL\n);"
+},
+{
+  "id": "5029391",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE table1 (\n    key1 INTEGER NOT NULL,\n    key2 TEXT NOT NULL,\n    key3 TEXT NOT NULL,\n    _id INTEGER,\n    PRIMARY KEY (key1, key2, key3)\n);"
+},
+{
+  "id": "63036013",
+  "kvoeficient": "1",
+  "odpoved": "CREATE OR REPLACE TYPE DOCUMENT AS OBJECT (\n    DOC_ID NUMBER,\n    DESCRIPTION VARCHAR2(1000)\n);\n/\nCREATE OR REPLACE TYPE documents_t AS TABLE OF DOCUMENT;\n/\nCREATE TABLE projects (\n    ID NUMBER GENERATED ALWAYS AS IDENTITY,\n    DOCUMENTS documents_t\n) NESTED TABLE DOCUMENTS STORE AS documents_nested (\n    (PRIMARY KEY(nested_table_id, DOC_ID)) ORGANIZATION INDEX\n);"
+},
+{
+  "id": "11454772",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE sleep_sessions (\n    id INT NOT NULL AUTO_INCREMENT,\n    user_id INT NOT NULL,\n    started DATETIME,\n    PRIMARY KEY (id)\n);\n\nCREATE TABLE tones (\n    id INT NOT NULL AUTO_INCREMENT,\n    sleep_session_id INT NOT NULL,\n    PRIMARY KEY (id),\n    FOREIGN KEY (sleep_session_id) REFERENCES sleep_sessions(id)\n);"
+},
+{
+  "id": "48780279",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE rbt_parameters (\n    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    PARAM VARCHAR(255) NOT NULL,\n    VALUE VARCHAR(1000) NOT NULL\n);"
+},
+{
+  "id": "38949758",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE videos (\n    id INT NOT NULL AUTO_INCREMENT,\n    video_name VARCHAR(255) NOT NULL,\n    PRIMARY KEY (id)\n);"
+},
+{
+  "id": "60457723",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE X (\n    id INT NOT NULL PRIMARY KEY,\n    A VARCHAR(255),\n    B VARCHAR(255)\n);"
+},
+{
+  "id": "61638763",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE basicdetails2 (\n    id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,\n    documentno VARCHAR(30) NOT NULL,\n    parentccid VARCHAR(30)\n);"
+},
+{
+  "id": "21164025",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE users (\n    forename VARCHAR(32) NOT NULL,\n    surename VARCHAR(32) NOT NULL,\n    username VARCHAR(32) NOT NULL UNIQUE,\n    password VARCHAR(32) NOT NULL\n);"
+},
+{
+  "id": "12922462",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE TableA (\n    id INT NOT NULL PRIMARY KEY,\n    colA VARCHAR(100)\n);\n\nCREATE TABLE TableB (\n    id INT NOT NULL PRIMARY KEY,\n    tableA_id INT NOT NULL,\n    colB VARCHAR(100),\n    FOREIGN KEY (tableA_id) REFERENCES TableA(id)\n);\n\nCREATE TABLE TableC (\n    id INT NOT NULL PRIMARY KEY,\n    tableB_id INT NOT NULL,\n    colC VARCHAR(100),\n    FOREIGN KEY (tableB_id) REFERENCES TableB(id)\n);\n\nCREATE TABLE TableD (\n    id INT NOT NULL PRIMARY KEY,\n    tableC_id INT NOT NULL,\n    colD VARCHAR(100),\n    FOREIGN KEY (tableC_id) REFERENCES TableC(id)\n);"
+},
+{
+  "id": "2781712",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE b (\n    a VARCHAR(255) NOT NULL\n);"
+},
+{
+  "id": "3860291",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Message (\n    messageID INT NOT NULL AUTO_INCREMENT,\n    subject VARCHAR(255) NOT NULL,\n    date DATETIME NOT NULL,\n    threadID CHAR(36) NOT NULL,\n    PRIMARY KEY (messageID)\n);"
+},
+{
+  "id": "20061086",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE WIP.Roaster (\n    id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,\n    roastprofile VARCHAR(50),\n    status VARCHAR(50)\n);\n\nCREATE SCHEMA controls;\n\nCREATE TABLE controls.TriggerUpdate (\n    id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,\n    TriggerNumber INT NOT NULL\n);"
+},
+{
+  "id": "69655931",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE nobel_win (\n    year INT NOT NULL,\n    subject VARCHAR(50) NOT NULL,\n    winner VARCHAR(255) NOT NULL,\n    country VARCHAR(50),\n    category VARCHAR(50)\n);"
+},
+{
+  "id": "40854516",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE locations (\n    locationID SERIAL PRIMARY KEY,\n    isEmpty BOOLEAN,\n    longitude DOUBLE PRECISION,\n    latitude DOUBLE PRECISION,\n    geom GEOMETRY(Point, 4326)\n);\n\nCREATE TABLE location_distances (\n    id SERIAL PRIMARY KEY,\n    empty_location_id INTEGER NOT NULL,\n    other_location_id INTEGER NOT NULL,\n    distance DOUBLE PRECISION,\n    CONSTRAINT fk_empty_location FOREIGN KEY (empty_location_id) REFERENCES locations(locationID),\n    CONSTRAINT fk_other_location FOREIGN KEY (other_location_id) REFERENCES locations(locationID)\n);"
+},
+{
+  "id": "16124861",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE movies (\n    movie_id INT NOT NULL PRIMARY KEY,\n    num_rentals INT NOT NULL\n);\n\nCREATE TABLE customer_rentals (\n    item_rental_id INT NOT NULL PRIMARY KEY,\n    movie_id INT NOT NULL,\n    FOREIGN KEY (movie_id) REFERENCES movies(movie_id)\n);\n\nCREATE TRIGGER tr_num_rentals_update\nON customer_rentals\nAFTER UPDATE\nAS\nBEGIN\n    UPDATE m\n    SET num_rentals = (\n        SELECT COUNT(*)\n        FROM customer_rentals cr\n        WHERE cr.movie_id = m.movie_id\n    )\n    FROM movies m\n    WHERE m.movie_id IN (\n        SELECT movie_id FROM inserted\n        UNION\n        SELECT movie_id FROM deleted\n    );\nEND;"
+},
+{
+  "id": "9832279",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE MyTable (\n    ID INT NOT NULL PRIMARY KEY,\n    SomeColumn DATETIME NOT NULL,\n    Data NVARCHAR(255)\n);"
+},
+{
+  "id": "5422355",
+  "kvoeficient": "0",
+  "odpoved": "Nelze vytvořit schéma"
+},
+{
+  "id": "34085028",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE CS_PostAttachments (\n    postid INT NOT NULL,\n    FileName NVARCHAR(MAX) NOT NULL,\n    contenttype NVARCHAR(255) NOT NULL,\n    isremote BIT NOT NULL\n);\n\nCREATE TABLE PostFBImageURL (\n    PostID INT NOT NULL,\n    ImageURL NVARCHAR(MAX) NOT NULL\n);\n\nCREATE TABLE PostRelatedData (\n    PostID INT NOT NULL,\n    StoryImage NVARCHAR(MAX) NOT NULL,\n    StoryContent NVARCHAR(MAX) NOT NULL,\n    ALT NVARCHAR(MAX) NOT NULL\n);\n\nCREATE TABLE PostReferences (\n    PostID INT NOT NULL,\n    ReferenceData NVARCHAR(MAX) NOT NULL\n);"
+},
+{
+  "id": "38390010",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE Brand (\n    BrandId INT NOT NULL AUTO_INCREMENT,\n    BrandName VARCHAR(255) NOT NULL,\n    companyURL VARCHAR(255),\n    PRIMARY KEY (BrandId)\n);\n\nCREATE TABLE retailoutlets (\n    idretailoulets INT NOT NULL AUTO_INCREMENT,\n    cities_idcities INT,\n    Mall_idMalls INT,\n    outletName VARCHAR(255) NOT NULL,\n    BrandId INT,\n    PRIMARY KEY (idretailoulets),\n    FOREIGN KEY (BrandId) REFERENCES Brand(BrandId)\n);"
+},
+{
+  "id": "59263323",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE data_point (\n    datapoint_id SERIAL PRIMARY KEY,\n    report_id BIGINT,\n    document_id BIGINT,\n    xml_id TEXT,\n    xml_child_seq TEXT,\n    source_line INTEGER,\n    parent_datapoint_id BIGINT,\n    aspect_id BIGINT,\n    context_xml_id TEXT,\n    entity_identifier_id BIGINT,\n    period_id BIGINT,\n    aspect_value_selection_id BIGINT,\n    unit_id BIGINT,\n    is_nil BOOLEAN,\n    precision_value NUMERIC,\n    decimals_value NUMERIC,\n    effective_value DOUBLE PRECISION,\n    value TEXT\n);"
+},
+{
+  "id": "61352996",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE LOC_LOG (\n    day INT NOT NULL,\n    month INT NOT NULL,\n    loc INT NOT NULL,\n    PRIMARY KEY (day, month)\n);"
+},
+{
+  "id": "14682369",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE T_ADRES (\n    ADRES_ID NUMBER PRIMARY KEY,\n    CIF NUMBER NOT NULL,\n    ADDRESS_NO NUMBER,\n    ADR_SERINO NUMBER,\n    STREET VARCHAR2(100),\n    CITY VARCHAR2(50),\n    POSTAL_CODE VARCHAR2(20),\n    COUNTRY VARCHAR2(50)\n);"
+},
+{
+  "id": "38957167",
+  "kvoeficient": "1",
+  "odpoved": "CREATE TABLE TABLENAME (\n    CUSTOMERID VARCHAR(255) NOT NULL,\n    STATUSCODE INT NOT NULL,\n    DATETIME DATETIME NOT NULL,\n    COMPONENTDESCRIPTION VARCHAR(255) NOT NULL,\n    METHOD VARCHAR(255) NOT NULL\n);"
+}
+]

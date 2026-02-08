@@ -1,0 +1,3293 @@
+ID: 52222032
+Body: <p>Suppose I have this table:</p>
+
+<pre><code>id ¦ value ¦ idRelation
+------------------------
+1  ¦ 1     ¦ 1234
+1  ¦ 2     ¦ 1345
+1  ¦ 3     ¦ 1456
+2  ¦ 1     ¦ 8524
+2  ¦ 2     ¦ 6547
+3  ¦ 1     ¦ 9852
+4  ¦ 2     ¦ 4569
+4  ¦ 3     ¦ 4985
+</code></pre>
+
+<p>I need to use a min on the value variable grouping by id so that I can obtain the relationship id.</p>
+
+<p>Basically I need the following result</p>
+
+<pre><code>id ¦ value ¦ idRelation
+------------------------
+1  ¦ 1     ¦ 1234
+2  ¦ 1     ¦ 8524
+3  ¦ 1     ¦ 9852
+4  ¦ 2     ¦ 4569
+</code></pre>
+
+<p>I tried so far using WITH TIES but the problem is that I need the min of each id group not just the 1s.</p>
+
+<p>Thanks in advance</p>
+
+ID: 17407481
+Body: <p>I have a table that has a column "Created" as a datetime.</p>
+
+<p>I'm trying to query to check if the time for the Created value is between two times.</p>
+
+<p>The Created datetime for the first row is '2013-07-01 00:00:00.000' (Midnight) and I'm trying to query for items with a time between 11PM and 7AM.</p>
+
+<pre><code>select *
+from MyTable
+where CAST(Created as time) between '23:00:00' and '06:59:59'
+</code></pre>
+
+<p>But no results are returned.</p>
+
+<p>Do I need to convert my times to datetimes?</p>
+
+ID: 55718971
+Body: <p>I have a problem for school in which I am being asked to select into a table the code inside a procedure with a certain String in the name of the procedure, I've searched around but can't find any documentation on how to this in the <code>sys.</code> documentation. </p>
+
+<p>For clarification, what I need to do is fill a column with the code from a procedure whose name has a certain String. </p>
+
+ID: 42755248
+Body: <p>I know there has got to be a better way, but I haven't been able to figure out how to add two dollars to all the unit prices in the products table of the Northwind Database. The Column has the money datatype.</p>
+
+<pre><code> [Code]
+  -- Doesn't work, but I tried.
+  BEGIN TRANSACTION
+  UPDATE [Products]
+  SET UnitPrice = UnitPrice + 2 --Adds $2.00 to each Unit Price.
+  SAVE TRANSACTION Upd_UnitPriceBy2Dol
+  ROLLBACK TRANSACTION Upd_UnitPriceBy2Dol
+ [/Code]
+</code></pre>
+
+<p>I really tried to get this to work, but couldn't figure out how to add 2 dollars to the Northwind DB Products table in UnitPrice. I want to add 2 dollars to all of them in UnitPrice. </p>
+
+<p>I get an error when I run it that says: Msg 8152, Level 16, State 2, Procedure trgProductsLog, Line 10 [Batch Start Line 177]
+String or binary data would be truncated.</p>
+
+ID: 21510915
+Body: <p>I need to write a MySQL query that gives me stats about a defined user. Let's say I need sells, number of groups he joined, and number of friends he got.</p>
+
+<pre><code>SELECT  SUM( sells.qtty ) sells,
+        SUM( sells.price ) total,
+        COUNT( DISTINCT groups.id ) groupsTotal,
+        COUNT( DISTINCT friends.id ) friendsTotal
+FROM members
+LEFT JOIN   sells
+    ON      sells.idmember  = members.id
+LEFT JOIN   groups
+    ON      groups.idmember = members.id
+LEFT JOIN   friends
+    ON      friends.idmember    = members.id
+where members.id = 3
+</code></pre>
+
+<p>Let's say that gives me 40 groups and 20 friends. I can't use distinct on sells table's ID column. So the sums gives me insane amount of sells (which would be nice if real, but not when trying to display stats).</p>
+
+<p>I'm very confused here... Thanks ahead for any help !</p>
+
+ID: 19774446
+Body: <p>I have  </p>
+
+<pre><code>CmdString = "insert into Team_table (name1, name2, result1, result2) (select t1.name,t2.name,NULL,NULL from teams t2 cross join teams t1)";
+</code></pre>
+
+<p>Whene I divide it in 2 columns by presssiin enter like </p>
+
+<pre><code>CmdString = "insert into Team_table (name1, name2, result1, result2) 
+(select t1.name,t2.name,NULL,NULL from teams t2 cross join teams t1)";
+</code></pre>
+
+<p>errore appears </p>
+
+<p>How can I solve that?</p>
+
+ID: 35411644
+Body: <p>Currently I have a table that consists of prices.</p>
+
+<p>Columns PriceList,ItemCode, DiscountLine,Amount,Price .</p>
+
+<p>E.G. </p>
+
+<pre><code>*1   , ITEM1 , 0 , 100 , 0.50  
+*1   , ITEM1 , 1 , 200 , 0.45  
+1234 , ITEM1 , 0 , 100 , 0.45  
+1234 , ITEM1 , 1 , 100 , 0.40  
+</code></pre>
+
+<p>The problem is, PriceList can either be a pricelist (preceded by *) or a customer number.</p>
+
+<p>I need the result in one line; </p>
+
+<p>so </p>
+
+<pre><code>CUSTOMER    ITEM    AMOUNT0   PRICE0    AMOUNT1    PRICE1
+1234        ITEM1   100       0.45      200        0.40
+</code></pre>
+
+<p>for this I am using the following code:</p>
+
+<pre><code>select Customer.CardCode ,Customer.CardName,SP.* from Customer inner join (
+select  ItemCode,CardCode,
+   max(case when DPNum=0 then Amount end) Amount1,
+   max(case when DPNum=0 then Price end) Price1,
+   max(case when DPNum=1 then Amount end) Amount2,
+   max(case when DPNum=1 then Price end) Price2,
+   max(case when DPNum=2 then Amount end) Amount3,
+   max(case when DPNum=2 then Price end) Price3,
+   max(case when DPNum=3 then Amount end) Amount4,
+   max(case when DPNum=3 then Price end) Price4,
+   max(case when DPNum=4 then Amount end) Amount5,
+   max(case when DPNum=4 then Price end) Price5,
+   max(case when DPNum=5 then Amount end) Amount6,
+   max(case when DPNum=5 then Price end) Price6,
+   max(case when DPNum=6 then Amount end) Amount7,
+   max(case when DPNum=6 then Price end) Price7,
+   max(case when DPNum=7 then Amount end) Amount8,
+   max(case when DPNum=7 then Price end) Price8,
+   max(case when DPNum=8 then Amount end) Amount9,
+   max(case when DPNum=8 then Price end) Price9,
+   max(case when DPNum=9 then Amount end) Amount10,
+   max(case when DPNum=9 then Price end) Price10
+ from SPP2 group by ItemCode,CardCode 
+ ) sp
+ on sp.CardCode = Customer.CardCode or sp.CardCode = '*'+cast(ListNum as varchar(1))
+ where Customer.Cardcode='1234'
+ order by Customer.CardCode,ItemCode,sp.CardCode DESC
+</code></pre>
+
+<p>This works apart for one small detail;
+If a customer has a pricelist (and all customers do) AND they have "special" prices; I get 2 rows per item.</p>
+
+<p>so My result would be:</p>
+
+<pre><code>CUSTOMER    NAME    ITEM    PLCODE   AMOUNT0   PRICE0    AMOUNT1    PRICE1
+1234        DUMMY   ITEM1   1234     100       0.45      200        0.40
+1234        DUMMY   ITEM1   *1       100       0.50      200        0.45
+</code></pre>
+
+<p>If the customer has a special price, only this should be returned.
+is there any way to accomplish this in one query? (or maybe there is a more efficient way of doing what I am trying to accomplish)?</p>
+
+ID: 54921638
+Body: <p>Not quite sure how to attack this so I'm putting the question out there, i can do normal select statements and group but this seems a little out of my realm. Joining all the Same Product ID on the same date, adding the total times, selecting the lowest best time, adding all the cycle counts, waiting for operator and production times.</p>
+
+<p>My select statement is as so:</p>
+
+<pre><code>sql = "SELECT Product_ID, Date_Time, ulTotBoardCycleTime, ulBestBoardCycleTime, ulBoardCycleCount, ulWaitingForOperator, ulProductionTime FROM [i_import_general_timers] WHERE DATE_TIME >= @startdata2 AND DATE_TIME < @enddata2 AND ulBoardCycleCount > 0 ORDER BY Product_ID DESC"
+</code></pre>
+
+<p><a href="https://i.stack.imgur.com/7gDXu.png" rel="nofollow noreferrer"><img src="https://i.stack.imgur.com/7gDXu.png" alt="What im trying to achieve"></a></p>
+
+<p>Thanks,
+Pete</p>
+
+ID: 61251045
+Body: <p>I am getting blank value with this query from sql server</p>
+
+<pre><code>SELECT TOP 1 Amount from PaymentDetails WHERE Id = '5678'
+</code></pre>
+
+<p>it has no row,that is why its returning blank,So I want if no row then it should return 0</p>
+
+<p>I already tried with COALESCE ,but its not working</p>
+
+<p>how to solve this?</p>
+
+ID: 53651187
+Body: <p>My <code>datetime</code> column consists of values like </p>
+
+<pre><code>2018-09-01 19:10:06.767
+2018-10-25 20:38:58.600
+2018-09-16 21:07:33.603
+2018-09-02 17:02:03.403
+2018-10-20 12:12:52.230
+2018-10-07 13:46:20.627
+</code></pre>
+
+<p>I want hours to get changed with 22 </p>
+
+<p>What I have tried so far is:</p>
+
+<pre><code>UPDATE mytable
+SET datecolumn = DATEADD(HOUR, 22, CAST(FLOOR(CAST(datecolumnAS FLOAT)) AS DATETIME))
+</code></pre>
+
+ID: 9377772
+Body: <p>when i run this code shows an error CEILING:invalid identifier please help me to find the ceiling of Diff_In_Secs here..</p>
+
+<pre><code> select a.action, CEILING(avg(extract(minute from b.RECEIVED_TS - a.RECEIVED_TS)*60
+    + extract(second from b.RECEIVED_TS - a.RECEIVED_TS))) Diff_In_Secs
+    from request a, reply b where a.ID = b.ID
+and a.RECEIVED_TS > trunc(sysdate) - 10
+and b.TARGET_ID is not null
+group by a.ACTION
+order by diff_in_secs desc;
+</code></pre>
+ID: 2843014
+Body: <p>I have this MySql select query which seems to have a bug but I am quite "green" so I simply cannot see, so maybe you could help?<br/>
+<br/>
+Here is the query:<br/></p>
+
+<pre><code>SELECT node_id
+  FROM rate
+ WHERE node_id='".$cat_node_id_string."'
+ LIMIT ".$node_count_star.",".$node_count_end."
+ ORDER BY SUM(amount)
+ GROUP BY node_id
+</code></pre>
+
+<p>Thanks for help in advance...</p>
+
+<p>UPDATE: <br/>
+I will post a mysql error to make it clearer...</p>
+
+<blockquote>
+  <p>You have an error in your SQL syntax;
+  check the manual that corresponds to
+  your MySQL server version for the
+  right syntax to use near 'GROUP BY
+  node_id LIMIT 1,20' at line 5</p>
+</blockquote>
+
+ID: 40988699
+Body: <p>I am able to make a table that shows me the GPA of each Department, but I am not sure how to make it display only the department with the highest GPA.</p>
+
+<p>My query is:</p>
+
+<pre><code>SELECT avg(grade) as GPA, deptID from tblStudent s inner join tblTranscript t
+ON t.studentid = s.studentid
+group by deptID
+</code></pre>
+ID: 62090292
+Body: <pre><code>mysql_select_db($database_db, $db);
+query_user = "SELECT * FROM customers WHERE email = '$login'";
+user = mysql_query($query_user, $db) or die(mysql_error());
+row_user = mysql_fetch_assoc($user);
+totalRows_user = mysql_num_rows($user);
+</code></pre>
+
+<p>i need some help i know this might be injectable i need to bring up all the customer details within    the database. please help. </p>
+ID: 44675830
+Body: <p>Im new to python. here is my problem
+I have two Oracle data bases in two different locations (target and source). one in IP1 (target) and other in IP2(source)
+What I need to do is make a copy of a table in IP2 in to IP1. Similar to CREATE TABLE...AS</p>
+
+<p>I tried creating two cursors like below</p>
+
+<pre><code>curTarget = db_con_target.cursor() -->IP1
+curSource = db_con_source.cursor() -->IP2
+
+curTarget.execute("""create table TargetTable as (""",curSource.execute("select * from SourceTable"))
+</code></pre>
+
+<p>it seems I can not provide an output of a cursor execution to execute another cursor.
+Is there a way to do this ? can any expert shed some light on this.</p>
+ID: 40110149
+Body: <p>I have some text files that I have to insert in one of my tables in SQL. I have separate table where my text file names are stored. I have to grab the name from that table and then use the <code>fileOpen()</code> to get the file from specific folder. After I finish that step I have the problem to decide what is the best way to do the next steps. So I have to use <code>fileReadLine()</code> to get the context of each text file row. Also I should not read the first line since that contains only column names. Second I have to check once I hit the end of the file. On the very end I have to loop and do the INSERT into the table. I was wondering is out there any new ways of doing this? My current code has two <code>cfloops</code> and that looks very inefficient. Here is my current code:</p>
+
+<pre><code><!--- Grab stuff from File Table.  --->
+<cfquery datasource="test" name="myQuery1">
+    SELECT *
+    FROM FilesTxt
+</cfquery>
+
+<cfloop query="myQuery1">
+    <!--- Read File --->
+    <cfset dataFile = fileOpen(here is my path&"\"&#FileName#, "read" ) />
+    <cfset line = fileReadLine( dataFile ) />
+
+    <!--- Loop to see if hit the end of file, if not, read next line --->
+    <cfloop condition="!fileIsEOF( dataFile )">
+        <cfset line = fileReadLine( dataFile ) />
+
+        <cfif trim(line) NEQ "">
+           <cfset line = #Replace(line,"'","","ALL")#>
+           <cfset line = #Replace(line,'"',"","ALL")#>
+           <!--- Build array of junk in the file --->
+           <cfset sList = ListToArray(line, chr(9),'yes')>
+
+           <cftry>
+                <cfquery datasource="test" name="Insert">
+                //Here is my Insert statement
+                </cfquery>
+           </cftry>
+        </cfif>
+    </cfloop>
+</cfloop>
+</code></pre>
+
+<p>I was thinking of doing separate loop that will create array with all elements that should be inserted and then to run another loop to do the insert. I'm not sure what is the best approach in this case. If anyone knows any other way please let me know. Thanks</p>
+ID: 27935602
+Body: <p>I'm trying to create a REST endpoint that reads data from a MySQL database given an array of unique ids using apache camel and returns it as a JSON object.</p>
+
+<p>For a single ID it is as simple as making this query.</p>
+
+<pre><code>SELECT * FROM table WHERE id=#:id
+</code></pre>
+
+<p>I tried using </p>
+
+<pre><code>SELECT * FROM table WHERE id IN #:ids
+</code></pre>
+
+<p>but could not find a way to pass the array into the query.<br>
+Also, given that the arrays could be quite large I would prefer to use select batching. Is there any way to do this?</p>
+ID: 51378199
+Body: <p>I don't want to be vulnerable against sql injections. Can anyone please tell me if I am using  $mysqli->real_escape_string correctly here? Currently I am using it only on $name variable. I don't have much experience with php and databases.</p>
+
+<pre><code>// Insert our data
+  $sql = "INSERT INTO kliendid (`id`, `name`, `email`, `uudiskiri`) VALUES (NULL, $mysqli->real_escape_string('${name}'), '${email}', '${uudiskiri}')";
+  $insert = $mysqli->query($sql);
+
+  // Close connection
+  $mysqli->close();
+</code></pre>
+ID: 32206242
+Body: <p>I'm creating a web page that lists various longest streaks for a single team, but I've encountered an issue when trying to calculate a streak for a combination of result types involved.</p>
+
+<p>The data is presented in a table as follows...</p>
+
+<pre>
+date         result   gf   ga   type     compfull
+--------------------------------------------------
+1980-08-16      W     3    0   league    Division 1
+1980-08-19      L     1    2   league    Division 1
+1980-08-23      W     3    1   league    Division 1
+1980-08-26      W     2    0   league    Division 1
+1980-08-30      D     2    2   league    Division 1
+and so on...
+</pre>
+
+<p>Using the following query (or similar), I can determine the longest run of wins or losses or even games scored in.</p>
+
+<pre><code>SELECT result, type, MIN(date) as StartDate, MAX(date) as EndDate, COUNT(*) as Games
+FROM (SELECT result, type, date, compfull, (SELECT COUNT(*)
+FROM resultengine R
+WHERE R.result <> RE.result
+AND R.date <= RE.date) as RunGroup
+FROM resultengine RE) A WHERE result='W' GROUP BY result, RunGroup ORDER BY Games
+</code></pre>
+
+<p>This is based on the excellent resource I found <a href="http://www.sqlteam.com/article/detecting-runs-or-streaks-in-your-data" rel="noreferrer">here</a>. It does exactly what I want it to and tells me what I want to know - the same applies if I change to</p>
+
+<pre><code>result='L'
+</code></pre>
+
+<p>What I can't work out is how to calculate the longest streak of undefeated games i.e. the longest run without an L. And it's the same vice-versa.</p>
+
+<p>I've tried the following query to no avail:</p>
+
+<pre><code>SELECT result, type, MIN(date) as StartDate, MAX(date) as EndDate, COUNT(*) as Games
+FROM (SELECT result, type, date, compfull, (SELECT COUNT(*)
+FROM resultengine R
+WHERE R.result <> RE.result
+AND R.date <= RE.date) as RunGroup
+FROM resultengine RE) A WHERE result!='W' GROUP BY result, RunGroup ORDER BY Games
+</code></pre>
+
+<p>I've also tried altering the query to:</p>
+
+<pre><code>WHERE result='W' OR result='D'
+</code></pre>
+
+<p>Again, this doesn't work. Both attempts mirror the query that's used to deliver the longest streak of Ws or Ls - and a manual count of my data tells me that isn't correct. I'm no doubt missing something simple here, but how can I execute that query so it tells me the longest streak of results with either Ls or Ws?</p>
+Randomly Selected Question:
+ID: 31186536
+Body: <p>I have one table which I select with the code: <strong>Code A</strong></p>
+
+<pre><code>Select TDS, TL, IK
+From (Select Sheet1.TOOLING_DATA_SHEET As TDS, Sheet1.CUTTING_TOOL As TL, ENT_ITEM_MASTER.ITEM_KEY As IK
+        From Sheet1
+        Inner Join ENT_ITEM_MASTER
+        On ENT_ITEM_MASTER.ITEM_CODE=Sheet1.CUTTING_TOOL And ENT_ITEM_MASTER.USER_LAST_MODIFIED Is Not Null) As A
+</code></pre>
+
+<p><strong>Output:</strong></p>
+
+<pre><code>TDS                     TL          IK
+TDS-1980D-10+OP10+S7    TL-000032   1
+TDS-1980D-10+OP10+S7    TL-000019   34
+TDS-2258-01+OP10+S4     TL-000016   53
+TDS-2325PU+OP10+S1      TL-000036   7
+TDS-1234-56-78          TL-000123   45
+</code></pre>
+
+<p>and another table which I select with the code: <strong>Code B</strong></p>
+
+<pre><code>Select ENT_LINK_OBJECTS.OBJ_NAME, ENT_ITEM_MASTER.ITEM_CODE, ENT_ITEM_MASTER.ITEM_KEY
+        From ENT_LINK_OBJECTS
+        Inner Join ENT_ITEM_MASTER
+        On ENT_ITEM_MASTER.ITEM_KEY=ENT_LINK_OBJECTS.ENTITY_KEY And ENT_ITEM_MASTER.USER_LAST_MODIFIED Is Not Null) As B
+</code></pre>
+
+<p><strong>Output:</strong></p>
+
+<pre><code>OBJ_NAME                 ITEM_CODE   ITEM_KEY
+TDS-1980D-10+OP10+S7    TL-000032      1
+TDS-1980D-10+OP10+S7    TL-000019      34
+TDS-2258-01+OP10+S4     TL-000032      28
+TDS-2258-01+OP10+S4     TL-000016      53
+TDS-2325PU+OP10+S1      TL-000036      7
+TDS-2325PU+OP10+S1      TL-000009      9
+</code></pre>
+
+<p>I have Left Joined the tables in working code which gives me everything that is in Table A that is not in Table B.</p>
+
+<p>I now am trying to Right Join the tables which would give me everything that is in Table B that is not in Table A. Right now the output is nothing.</p>
+
+<hr>
+
+<p>Full code for <strong>Right Join:</strong></p>
+
+<pre><code>Select TDS, TL, IK
+From (Select Sheet1.TOOLING_DATA_SHEET, Sheet1.CUTTING_TOOL, ENT_ITEM_MASTER.ITEM_KEY
+        From Sheet1
+        Inner Join ENT_ITEM_MASTER
+        On ENT_ITEM_MASTER.ITEM_CODE=Sheet1.CUTTING_TOOL And ENT_ITEM_MASTER.USER_LAST_MODIFIED Is Not Null) As A
+Right Join (Select ENT_LINK_OBJECTS.OBJ_NAME As TDS, ENT_ITEM_MASTER.ITEM_CODE As TL, ENT_ITEM_MASTER.ITEM_KEY As IK
+        From ENT_LINK_OBJECTS
+        Inner Join ENT_ITEM_MASTER
+        On ENT_ITEM_MASTER.ITEM_KEY=ENT_LINK_OBJECTS.ENTITY_KEY And ENT_ITEM_MASTER.USER_LAST_MODIFIED Is Not Null) As B
+On A.TOOLING_DATA_SHEET=B.TDS
+Where A.TOOLING_DATA_SHEET is Null
+</code></pre>
+
+<p>Current output:</p>
+
+<pre><code>TDS    TL    IK
+</code></pre>
+
+<p>Desired output: (everything in B that is not in A)</p>
+
+<pre><code>TDS                       TL           IK
+TDS-2258-01+OP10+S4     TL-000032      28
+TDS-2325PU+OP10+S1      TL-000009      9
+</code></pre>
+
+<p>I can add my working code for my Left Join if that is helpful. I have also tried switching the Select areas, doing a Left Join, and changing the Null statement to attempt a Left Join, which provides no output as well.</p>
+
+<p><strong>EDIT:</strong></p>
+
+<p>How my code works with a Left Join:</p>
+
+<pre><code>Select TDS, TL, IK
+From (Select Sheet1.TOOLING_DATA_SHEET As TDS, Sheet1.CUTTING_TOOL As TL, ENT_ITEM_MASTER.ITEM_KEY As IK
+        From Sheet1
+        Inner Join ENT_ITEM_MASTER
+        On ENT_ITEM_MASTER.ITEM_CODE=Sheet1.CUTTING_TOOL And ENT_ITEM_MASTER.USER_LAST_MODIFIED Is Not Null) As A
+Left Join (Select ENT_LINK_OBJECTS.OBJ_NAME, ENT_ITEM_MASTER.ITEM_CODE, ENT_ITEM_MASTER.ITEM_KEY
+        From ENT_LINK_OBJECTS
+        Inner Join ENT_ITEM_MASTER
+        On ENT_ITEM_MASTER.ITEM_KEY=ENT_LINK_OBJECTS.ENTITY_KEY And ENT_ITEM_MASTER.USER_LAST_MODIFIED Is Not Null) As B
+On A.TDS=B.OBJ_NAME
+Where B.OBJ_NAME is Null
+</code></pre>
+
+<p><strong>OUTPUT:</strong> (everything in A that is not in B)</p>
+
+<pre><code>TDS                  TL        IK
+TDS-1234-56-78     TL-000123   45
+</code></pre>
+ID: 40730501
+Body: <p>I’m using Postgres 9.5.4 on Linux 14.04.  I have created this index for my table</p>
+
+<pre><code>CREATE INDEX my_object_times_name_gin_trgm_idx
+ON my_object_times USING gin (name gin_trgm_ops);
+</code></pre>
+
+<p>so that I can run queries like this quickly …</p>
+
+<pre><code>SELECT
+    COUNT(*)
+FROM
+    "my_object_times"
+    INNER JOIN "my_objects"
+        ON "my_objects"."id" = "my_object_times"."my_object_id"
+    LEFT JOIN user_my_object_time_matches
+        ON my_object_times.id = user_my_object_time_matches.my_object_time_id
+WHERE
+    (my_objects.user_id is null
+    AND my_object_times.name ilike 'DAVE ANTHONY')
+</code></pre>
+
+<p>My question is can I create the index in a different way such that the queries run quickly but I don’t use as much disk space?  I’m running really tight on disk space.</p>
+ID: 74885462
+Body: <p>I have <strong><code>Blog</code> model</strong> below. *I use <strong>Django 3.2.16</strong> and <strong>PostgreSQL</strong>:</p>
+<pre class="lang-py prettyprint-override"><code># "store/models.py"
+
+from django.db import models
+
+class Blog(models.Model):
+    post = models.TextField()
+
+    def __str__(self):
+        return self.post
+</code></pre>
+<p>Then, <strong><code>store_blog</code> table</strong> has <strong>2 rows</strong> below:</p>
+<h3><code>store_blog</code> table:</h3>
+<div class="s-table-container">
+<table class="s-table">
+<thead>
+<tr>
+<th>id</th>
+<th>post</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>Python is popular and simple.</strong></td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>Java is popular and complex.</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Then, when running <strong>the <a href="https://docs.djangoproject.com/en/4.1/ref/models/querysets/#django.db.models.query.QuerySet.filter" rel="nofollow noreferrer">filter()</a> code</strong> using <strong><code>&</code></strong> or <a href="https://docs.djangoproject.com/en/4.1/ref/models/querysets/#django.db.models.Q" rel="nofollow noreferrer"><strong>Q()</strong></a> and <strong><code>&</code></strong> or using <strong><code>and</code></strong> or <strong><code>Q()</code></strong> and <strong><code>and</code></strong> in <strong><code>test()</code> view</strong> as shown below:</p>
+<pre class="lang-py prettyprint-override"><code># "store/views.py"
+
+from .models import Blog
+from django.db.models import Q
+from django.http import HttpResponse
+
+def test(request):
+
+    # With "&"
+                                                     # ↓ Here
+    qs = Blog.objects.filter(post__contains="popular") & \
+         Blog.objects.filter(post__contains="simple")
+    print(qs)
+
+    # With "Q()" and "&"
+                           # ↓ Here                    # ↓ Here
+    qs = Blog.objects.filter(Q(post__contains="popular") &
+            　　　　　　　　　　Q(post__contains="simple"))
+    print(qs)              # ↑ Here
+
+    # With "and"
+                                                      # ↓ Here
+    qs = Blog.objects.filter(post__contains="popular") and \
+         Blog.objects.filter(post__contains="simple")
+    print(qs)
+
+    # With "Q()" and "and"
+                           # ↓ Here                     # ↓ Here
+    qs = Blog.objects.filter(Q(post__contains="popular") and
+            　　　　　　　　　　Q(post__contains="simple"))
+    print(qs)              # ↑ Here
+
+    return HttpResponse("Test")
+</code></pre>
+<p>I got the same result below:</p>
+<pre class="lang-none prettyprint-override"><code><QuerySet [<Blog: Python is popular and simple.>]> # With "&"
+<QuerySet [<Blog: Python is popular and simple.>]> # With "Q()" and "&"
+<QuerySet [<Blog: Python is popular and simple.>]> # With "and"
+<QuerySet [<Blog: Python is popular and simple.>]> # With "Q()" and "and"
+[22/Dec/2022 16:04:45] "GET /store/test/ HTTP/1.1" 200 9
+</code></pre>
+<p>And, when running <strong>the <code>filter()</code> code</strong> using <strong><code>|</code></strong> or <strong><code>Q()</code></strong> and <strong><code>|</code></strong> or using <strong><code>or</code></strong> or <strong><code>Q()</code></strong> and <strong><code>or</code></strong> in <strong><code>test()</code> view</strong> as shown below:</p>
+<pre class="lang-py prettyprint-override"><code># "store/views.py"
+
+from .models import Blog
+from django.db.models import Q
+from django.http import HttpResponse
+
+def test(request):
+
+    # With "|"
+                                                     # ↓ Here
+    qs = Blog.objects.filter(post__contains="popular") | \
+         Blog.objects.filter(post__contains="simple")
+    print(qs)
+
+    # With "Q()" and "|"
+                           # ↓ Here                    # ↓ Here
+    qs = Blog.objects.filter(Q(post__contains="popular") |
+                             Q(post__contains="simple"))
+    print(qs)              # ↑ Here
+
+    # With "or"
+                                                     # ↓ Here
+    qs = Blog.objects.filter(post__contains="popular") or \
+         Blog.objects.filter(post__contains="simple")
+    print(qs)
+
+    # With "Q()" and "or"
+                           # ↓ Here                    # ↓ Here
+    qs = Blog.objects.filter(Q(post__contains="popular") or
+                             Q(post__contains="simple"))
+    print(qs)              # ↑ Here
+
+    return HttpResponse("Test")
+</code></pre>
+<p>I got the same result below:</p>
+<pre class="lang-none prettyprint-override"><code><QuerySet [<Blog: Python is popular and simple.>, <Blog: Java is popular and complex.>]> # With "|"
+<QuerySet [<Blog: Python is popular and simple.>, <Blog: Java is popular and complex.>]> # With "Q()" and "|"
+<QuerySet [<Blog: Python is popular and simple.>, <Blog: Java is popular and complex.>]> # With "or"
+<QuerySet [<Blog: Python is popular and simple.>, <Blog: Java is popular and complex.>]> # With "Q()" and "or"
+[22/Dec/2022 16:20:27] "GET /store/test/ HTTP/1.1" 200 9
+</code></pre>
+<p>So, are there any differences between <strong><code>&</code></strong> and <strong><code>and</code></strong> and <strong><code>|</code></strong> and <strong><code>or</code></strong> for <strong><code>AND</code> and <code>OR</code> operators</strong> in Django?</p>
+ID: 9474122
+Body: <p>is there any probleme with this sql  syntax </p>
+
+<pre><code>  @{
+var userId = Request["UserId"];
+     var db = Database.Open("intranet");
+    var query3 = "INSERT INTO CongeAccept(UserId,DateDebut,DateFin,TypeConge) SELECT UserId,DateDebutDemande,DateFinDemande,TypeConge FROM DemandeConge WHERE UserId = '" + userId + "'";
+            db.Execute(query3); }
+</code></pre>
+ID: 37581210
+Body: <p>I got this error on 2 of my pages and I can't understand why. I have rewritten the code and triple checked it, but I can't find what is wrong. </p>
+
+<p>The first one is:</p>
+
+<pre><code> public function academics ($id,$problem_solving ,  $math_understanding,      $cs_understanding ,   $math_useful ,  $cs_useful, $math_ava,  $cs_ava,    $assigment_start,   $assigment_submit,  $travel_time,   $stress,$assigment_when,    $full_part,     $pair_programming,  $attending_class,   $attending_labs,$attending_tutorials,   $extra_reading, $p_progamming,  $q_cs,  $q_maths,   $procrastinating_assigments,    $procrastinating_studying){
+    try{
+        $stmt = $this->db->prepare("UPDATE student_data SET problem_solving=:problemS, math_understanding=:math_U, cs_understanding=: cs_u, math_useful =:m, cs_useful=:cs_u, math_ava=:ma, cs_ava=:ca, assigment_start=:ass_st, assigment_submit=:assigment_submit, travel_time =:travel_time, stress=: stress, assigment_when =:assigment_when, full_part =:full_part, pair_programming=: pair_programming,   attending_class=: attending_class, attending_labs=: attending_labs, attending_tutorials =:attending_tutorials, extra_reading =:extra_reading, p_progamming=: p_progamming,  q_cs=: q_cs,    q_maths=: q_maths, procrastinating_assigments=:procrastinating_assigments, procrastinating_studying=:procrastinating_studying WHERE user_id=:uid");
+        $stmt->bindparam(":uid", $id);
+        $stmt->bindparam(":problemS",$problem_solving );
+        $stmt->bindparam(":math_U",$math_understanding);
+        $stmt->bindparam(":cs_u",$cs_understanding );
+        $stmt->bindparam(":m",$math_useful );
+        $stmt->bindparam(":cs_u",$cs_useful);
+        $stmt->bindparam(":ma",$math_ava);
+        $stmt->bindparam(":ca",$cs_ava);
+        $stmt->bindparam(":ass_st",$assigment_start);
+        $stmt->bindparam(":assigment_submit",$assigment_submit);
+        $stmt->bindparam(":travel_time",$travel_time);
+        $stmt->bindparam(":stress",$stress);
+        $stmt->bindparam(":assigment_when",$assigment_when);
+        $stmt->bindparam(":full_part",$full_part    );
+        $stmt->bindparam(":pair_programming",$pair_programming);
+        $stmt->bindparam(":attending_class",$attending_class);
+        $stmt->bindparam(":attending_labs",$attending_labs);
+        $stmt->bindparam(":attending_tutorials",$attending_tutorials);
+        $stmt->bindparam(":extra_reading",$extra_reading);
+        $stmt->bindparam(":p_progamming",$p_progamming);
+        $stmt->bindparam(":q_cs",$q_cs);
+        $stmt->bindparam(":q_maths",$q_maths);
+        $stmt->bindparam(":procrastinating_assigments",$procrastinating_assigments);
+        $stmt->bindparam(":procrastinating_studying",$procrastinating_studying);
+        $stmt->execute();
+    } catch(PDOException $e)
+    {
+        echo $e->getMessage();
+    }
+}
+</code></pre>
+
+<p>The second one is:</p>
+
+<pre><code>public function comps ($id,$long,$often_comp,$gaming,$research,$doc,$music,$vid,$fix,$social){
+    try{
+        $stmt = $this->db->prepare("UPDATE student_data SET long=:long, often_comp=:often , gaming=:gaming, research=:research, doc=:doc, music=:music, vid=:vid, fix=:fix, social=:social  WHERE user_id=:uid");
+        $stmt->bindparam(":uid",$id);
+        $stmt->bindparam(":long",$long);
+        $stmt->bindparam(":often",$often_comp);
+        $stmt->bindparam(":gaming",$gaming);
+        $stmt->bindparam(":research",$research);
+        $stmt->bindparam(":doc",$doc);
+        $stmt->bindparam(":music",$music);
+        $stmt->bindparam(":vid",$vid);
+        $stmt->bindparam(":fix",$fix);
+        $stmt->bindparam(":social",$social);
+        $stmt->execute();
+    } catch(PDOException $e)
+    {
+        echo $e->getMessage();
+    }
+}
+</code></pre>
+ID: 39367558
+Body: <p>i've got stuck create view on mysql.
+I have 3 table:</p>
+
+<p>price_list</p>
+
+<pre><code>+----------+-----------+
+| id_price | price_name|
++----------+-----------+
+| 11       | retail    |
+| 12       | agen      |
+| 13       | subagen   |
+| 14       | distro    |
++----------+-----------+
+</code></pre>
+
+<p>basic_price</p>
+
+<pre><code>+------------+-------------+
+| id_product | basic_price |
++------------+-------------+
+| 1001       | 1000        |
+| 1002       | 2000        |
+| 1003       | 3000        |
+| 1004       | 4000        |
++------------+-------------+
+</code></pre>
+
+<p>margin_price</p>
+
+<pre><code>+----------+------------+-------------+
+| id_price | id_product | margin_price|
++----------+------------+-------------+
+| 11       | 1001       | 100         |
+| 12       | 1001       | 200         |
+| 13       | 1001       | 300         |
+| 14       | 1001       | 400         |
+| 11       | 1002       | 200         |
+| 12       | 1002       | 300         |
+| 13       | 1002       | 400         |
+| 14       | 1002       | 500         |
+| 11       | 1003       | 300         |
+| 12       | 1003       | 400         |
+| 13       | 1003       | 500         |
+| 14       | 1003       | 600         |
+| 11       | 1004       | 400         |
+| 12       | 1004       | 500         |
+| 13       | 1004       | 600         |
+| 14       | 1004       | 700         |
++----------+------------+-------------+
+</code></pre>
+
+<p>Now, i want to make a VIEW and SUM the basic_price column with margin_price column, which is look like this:</p>
+
+<pre><code>+----------+-----------+------------+----------+-------------+------------+
+|id_product|basic_price|retail_price|agen_price|subagen_price|distro_price|
++----------+-----------+------------+----------+-------------+------------+
+| 1001     | 1000      | 1100       | 1200     | 1300        | 1400       |
+| 1002     | 2000      | 2200       | 2300     | 2400        | 2500       |
+| 1003     | 3000      | 3300       | 3400     | 3500        | 3600       |
+| 1004     | 4000      | 4400       | 4500     | 4600        | 4700       |
++----------+-----------+------------+----------+-------------+------------+
+</code></pre>
+
+<p>What must i do, can you give a code solution for this problem?</p>
+ID: 45553102
+Body: <p>I have a table that looks like</p>
+
+<pre><code>ServicePointID          EndTime              Energy Usage
+1                2004-01-01 06:30:00.00          6075Kwh
+2                2004-01-01 06:30:00.00         14000Kwh
+3                2004-01-01 06:30:00.00          1250Kwh
+4                2004-01-01 06:30:00.00            40Kwh
+1                2004-01-01 07:00:00.00          7106Kwh
+2                2004-01-01 07:00:00.00         10000Kwh
+3                2004-01-01 07:00:00.00         11000Kwh
+4                2004-01-01 07:00:00.00         12000Kwh
+</code></pre>
+
+<p>...</p>
+
+<p>I am trying to sum all of the values for a given timestamp,
+kinda like </p>
+
+<pre><code>     EndTime              Energy Usage Total
+2004-01-01 06:30:00.00          21365Kwh
+2004-01-01 07:00:00.00          40106Kwh
+</code></pre>
+ID: 14154400
+Body: <p>What I'm doing here is getting the reservations and the user which are duplicate. Here reservation ticket can not be printed twice. If a user prints a ticket tracker table updates with that record. If a user prints the same ticket twice it's marked as a duplicate. What subquery does here is return some reservation ids which are marked as duplicates.  </p>
+
+<pre><code>    SELECT t1.id AS res_id,
+       t1.tx_id,
+       t1.tx_date,
+       t1.bx_date,
+       t1.method,
+       t1.theater_id,
+       t1.showtime_id,
+       t1.category_id,
+       t1.amount,
+       t1.fname,
+       t1.status,
+       t1.mobile,
+       u.username,
+       t2.*
+FROM `reservation` AS t1
+INNER JOIN
+  ( SELECT *
+   FROM `tracker`
+   WHERE reservation_id IN
+       ( SELECT reservation_id
+        FROM `tracker`
+        GROUP BY reservation_id HAVING ( METHOD = 1
+                                        AND TYPE = 0
+                                        AND COUNT(*) > 1 )
+        OR ( METHOD = 1
+            AND TYPE = 1
+            AND COUNT(*) > 1 )
+        OR ( METHOD = 2
+            AND TYPE = 2
+            AND COUNT(*) > 0 )
+        OR ( METHOD = 3
+            AND TYPE = 0
+            AND COUNT(*) > 0 )
+        OR ( METHOD = 3
+            AND TYPE = 1
+            AND COUNT(*) > 1 )
+        OR ( METHOD = 3
+            AND TYPE = 3
+            AND COUNT(*) > 0 )) ) AS t2 ON t1.id = t2.reservation_id
+INNER JOIN `users` AS u ON u.id = t2.user_id
+WHERE t2.resolved = 0
+  AND t2.duplicate = 1
+ORDER BY t2.issue_date DESC, t1.id DESC
+</code></pre>
+
+<p>EXPLAIN Command of the above query.</p>
+
+<p><img src="https://i.stack.imgur.com/hkkxq.png" alt="enter image description here"></p>
+
+<p>What should I do? If I'm index which keys should I use? How can I decide which keys to index? I know subquery slows me down What procedures should I follow to eliminate the slowness?</p>
+ID: 23553887
+Body: <p>I was doing a query on pgAdmin and stumbled upon this weird behavior.<br>
+I was connected to a server running PostgreSQL 9.1.9.<br>
+I have a table called messages with the following definition:</p>
+
+<pre><code>ghareh@godot:~$ psql
+psql (9.1.9)
+Type "help" for help.
+
+ghareh=# \d messages
+                            Table "public.messages"
+    Column     |            Type             |            Modifiers
+---------------+-----------------------------+---------------------------------
+ messageid     | character varying(200)      | not null
+ senderaliasid | integer                     | not null
+ referenceid   | character varying(200)      | default NULL::character varying
+ recipaliasid  | integer                     |
+ datetime      | timestamp(2) with time zone | not null
+ subject       | character varying(512)      | not null
+ body          | text                        | not null
+ listid        | integer                     |
+Indexes:
+    "messages_pkey" PRIMARY KEY, btree (messageid)
+    "messages_datetime_idx" btree (datetime)
+    "recipaliasid_idx" btree (recipaliasid)
+    "referenceid_idx" btree (referenceid)
+    "senderaliasid_idx" btree (senderaliasid)
+Foreign-key constraints:
+    "messages_listid_fkey" FOREIGN KEY (listid) REFERENCES lists(listid)
+    "messages_recip_fkey" FOREIGN KEY (recipaliasid, listid) REFERENCES aliases(aliasid, listid)
+    "messages_sender_fkey" FOREIGN KEY (senderaliasid, listid) REFERENCES aliases(aliasid, listid)
+Referenced by:
+    TABLE "messages_attachments" CONSTRAINT "pkfkmid" FOREIGN KEY (messageid) REFERENCES messages(messageid)
+</code></pre>
+
+<p>My question involves the columns, <code>body</code> and <code>subject</code>.</p>
+
+<p>I had a query that generated a set of results. Then, to refine my query, I added the term: <code>where body like '%JSON%'</code> i.e., the subset of results where body contains the string 'JSON'.<br>
+I got some results containing the word, and some that did not! But if I searched for an arbitrary string the results would be ok. I checked and found out that the query is not just searching the body column, but also the subject column as well which is crazy.</p>
+
+<p>Here is my initial query:</p>
+
+<pre><code>select * from messages where messageid = '44BC310F.1090305@torrez.us'
+</code></pre>
+
+<p>which returns 1 row:   </p>
+
+<pre><code>messageid: "44BC310F.1090305@torrez.us";
+senderaliasid: 13777;
+referenceid: "7edfeeef0607171746r7d708067g15c77c3aa0ef9158@mail.gmail.com";
+recipaliasid: ;
+datetime: "2006-07-17 20:53:35-07";
+listid: 251;
+subject: "Re: svn commit: r422930 - /incubator/abdera/java/trunk/extensions/src/main/java/org/apache/abdera/ext/json/JSONWriter.java";
+body: "busted! thanks for the thorough review.
+
+
+-Elias
+
+Garrett Rooney wrote:
+> On 7/17/06, eliast@apache.org <eliast@apache.org> wrote:
+>> Author: eliast
+>> Date: Mon Jul 17 17:44:10 2006
+>> New Revision: 422930
+>>
+>> URL: http://svn.apache.org/viewvc?rev=422930 (...)"
+</code></pre>
+
+<p>If I search:</p>
+
+<pre><code>select * from messages
+where messageid = '44BC310F.1090305@torrez.us'
+and body like '%JSON%'
+</code></pre>
+
+<p>I should not get any results because there is none in the body. But I still get the same row returned - it would seem because 'JSON' is in the <code>subject</code>?</p>
+
+<p>I even tried this:</p>
+
+<pre><code>select * from messages
+where messageid = '44BC310F.1090305@torrez.us'
+and body like '%incubator/abdera/java/trunk/extensions/src/main/java/org/apache/abdera/ext/json/JSONWriter.java%'
+</code></pre>
+
+<p>and I still got the same row back. I am severely confused.</p>
+
+<p>I attempted to reproduce the results on sqlfiddle.com, but I was not successful. There, I get what is expected of an sql select query:<br>
+<a href="http://sqlfiddle.com/#!1/ec74c/4" rel="nofollow">http://sqlfiddle.com/#!1/ec74c/4</a></p>
+ID: 3584688
+Body: <p>I am in the process of migrating some legacy code to LINQ to SQL and I am having some difficulty with the following Stored Procedure.</p>
+
+<pre><code>BEGIN
+    INSERT INTO tblCMOEncounterHeader (
+        submitter_organization_id,
+        submission_date,
+        begin_posting_date,
+        end_posting_date,
+        number_of_records_transmitted)
+    VALUES (
+        @submitter_organization_id,
+        @submission_date,
+        @begin_posting_date,
+        @end_posting_date,
+        @number_of_records_transmitted)
+
+    RETURN @@ROWCOUNT
+END
+</code></pre>
+
+<p>Specifically, what does <code>@@ROWCOUNT</code> return when partnered with an <code>INSERT</code>?  How would I accomplish the same thing in LINQ?</p>
+ID: 52082076
+Body: <p>I have  requirement to capture all the job offers extended to a candidate and  which one the candidate was finally hired into. I created two separate queries, one that captures all the offers and a subquery that captures only the jobs that each candidate was finally hired into. Problem when I combine the two queries I am getting the ORA-00913: too many values. Any suggestions?</p>
+
+<pre><code>SELECT DISTINCT h.pi_candidate_num,
+                h.parent_pi_number,
+                h.associate_name,
+                j.job_family_name,
+                j.organization_name,
+                j.title,
+                e.contest_number,
+                e.pi_his_itm_app_trk_creation_dt offer_date
+FROM   wc_hired_interns_fa h
+INNER  JOIN wc_application_event_f e
+ON     h.pi_candidate_num = e.pi_candidate_num
+INNER  JOIN wc_job_information_d j
+ON     e.job_info_row_wid = j.row_wid
+WHERE  e.pi_his_itm_app_trk_creation_dt IN
+       (SELECT DISTINCT e.pi_his_itm_app_trk_creation_dt
+        FROM   wc_application_event_f e
+        INNER  JOIN wc_hired_interns_fa h
+        ON     h.pi_candidate_num = e.pi_candidate_num
+        INNER  JOIN wc_job_information_d j
+        ON     e.job_info_row_wid = j.row_wid
+        WHERE  j.job_family_name IN ('MDP', 'ELP', 'Emerging Leader Program', 'Other')
+        AND    e.pi_his_itm_app_trk_sts_name = 'Extended'
+        AND    e.pi_his_itm_app_trk_step_name = 'Offer'
+        AND    j.title NOT IN ('Student Ambassador Program for Eligible Summer Interns', 'Student Ambassador'))
+AND    j.title IN (SELECT *
+                   FROM   (SELECT DISTINCT j.title full_time_detail,
+                                           rank() over(PARTITION BY e.pi_candidate_num ORDER BY e.pi_his_itm_app_trk_creation_dt DESC) AS rowrank
+                           FROM   wc_hired_interns_fa h
+                           INNER  JOIN wc_application_event_f e
+                           ON     h.pi_candidate_num = e.pi_candidate_num
+                           INNER  JOIN wc_job_information_d j
+                           ON     e.job_info_row_wid = j.row_wid
+                           AND    j.job_family_name IN ('MDP', 'ELP', 'Emerging Leader Program', 'Other')
+                           AND    e.pi_his_itm_app_trk_sts_name = 'Hired - External'
+                           AND    e.pi_his_itm_app_trk_step_name = 'Hire'
+                           AND    j.title NOT IN ('Student Ambassador Program for Eligible Summer Interns', 'Student Ambassador'))
+                   WHERE  rowrank = 1);
+</code></pre>
+ID: 68185841
+Body: <p>I'm working on a case that I don't know how to solve, the original table looks like this:</p>
+<div class="s-table-container">
+<table class="s-table">
+<thead>
+<tr>
+<th>id</th>
+<th>typeA</th>
+<th>typeB</th>
+<th>typeC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>I want to add a classification based on the value from typeA, B and C. The classification would be the one that has the highest value, and if there's a tie, I will push can't decide.</p>
+<p>So the output looks like this.</p>
+<div class="s-table-container">
+<table class="s-table">
+<thead>
+<tr>
+<th>id</th>
+<th>typeA</th>
+<th>typeB</th>
+<th>typeC</th>
+<th>classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>1</td>
+<td>typeB</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>typeC</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>can't decide</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>I know I can use CASE WHEN in this case, but we have many "type" columns (40+), Is there a better way to do this?</p>
+<p>Thanks a lot!</p>
+ID: 69282959
+Body: <p>I use this code to update my records in java:</p>
+<pre><code>    ArrayList<String> goalsNameList = new ArrayList<>();
+    for (Goal goal : goalsList) {
+        goalsNameList.add(goal.getName());
+    }
+    String[] goals = goalsNameList.toArray(new String[0]);
+    ContentValues cv = new ContentValues();
+    cv.put(GoalEntry.COLUMN_GOAL_PARENT, parent.getName());
+    sQLiteDatabase.update(GoalEntry.TABLE_NAME, cv, GoalEntry.COLUMN_GOAL_NAME + " IN (?, ?)", goals);
+</code></pre>
+<p>and I get this error:</p>
+<pre><code>java.lang.IllegalArgumentException: Too many bind arguments.  6 arguments were provided but the statement needs 3 arguments.
+</code></pre>
+<p>I've also tried instead of inserting <code>goals</code> as a <code>String</code> array of multiple arguments using a one-cell <code>String</code> array that holds all of the arguments concatenated with commas between them as if it's a normal <code>SQL</code> statement, it didn't leave an error message, but also didn't work (the cells weren't updated).</p>
+<p>how can I make the valid number of arguments (bind arguments) unlimited? I don't know the number of arguments I get in the array, it's not limited to any number.</p>
+ID: 51135254
+Body: <p>Reporting is a big part of our requirements and I have been tasked with creating a generic reporting framework that allows the User to specify which columns they would like data from (across numerous tables), which conditions to apply, and which output format they want the data in. </p>
+
+<p>I will need to store this information into a 'Template' object so that I can generate the same Report over and over with consistent results. Once I finish I will give the Users the ability to specify a Reoccurence option to automatically invoke their 'Template' daily, weekly, monthly, or annually if they choose to enable it. </p>
+
+<p>I want to avoid taking the SQL String as input to remove the risk of SQL Injection and I got something working, but it seems like there can be a much better way than the way I am doing it currently. </p>
+
+<p>I created 4 types of Java classes to construct the Query. </p>
+
+<ol>
+<li>Query: This is what the User will provide specifying their SQL in JSON.</li>
+<li>Filter: This is used to specify a condition to be applied to the query. </li>
+<li>Select: This is used to specify a column to be returned from the result.</li>
+<li>Join: This is used to specify that a join should connect another table. </li>
+</ol>
+
+<p>Note: I am validating all Table Names and Field Names against the Hibernate Table and Column annotations to ensure they are valid. </p>
+
+<p>Some things that are missing are the ability to use aliases and NOT clauses, which I will want to add later. </p>
+
+<p>I am using mySQL at the moment and my query doesn't need to be database agnostic. If I need to rewrite it if I move to another vendor than so be it.</p>
+
+<p>--</p>
+
+<pre><code>// This is my RequestBody
+public class Query {
+
+    private String from;
+    private Filter filter;
+    private List<Join> joins;
+    private List<Select> selections;
+</code></pre>
+
+<p>--</p>
+
+<pre><code>@ApiModel(value="filter", discriminator = "type", subTypes = {
+          JoinerFilter.class, MultiFilter.class, SimpleFilter.class
+})
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME,
+              include = JsonTypeInfo.As.PROPERTY,
+              property = "type")
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = JoinerFilter.class, name = "joiner"),
+    @JsonSubTypes.Type(value = MultiFilter.class, name = "multi"),
+    @JsonSubTypes.Type(value = SimpleFilter.class, name = "simple")
+})
+public abstract class Filter {
+
+    public abstract void validate();
+
+    public abstract String toSQL();
+}
+</code></pre>
+
+<p>--</p>
+
+<pre><code>// This Filter is used to concatenate 2 Filters
+@ApiModel(value = "joiner", parent = Filter.class)
+public class JoinerFilter extends Filter {
+
+    private enum JoinerCondition {
+        AND, OR
+    }
+
+    private JoinerCondition condition;
+    private Filter lhsFilter;
+    private Filter rhsFilter;
+</code></pre>
+
+<p>--</p>
+
+<pre><code>// This Filter is used to perform a simple evaluation
+@ApiModel(value = "simple", parent = Filter.class)
+public class SimpleFilter extends Filter {
+
+    private enum SimpleCondition {
+        EQUAL, GREATER_THAN, LESS_THAN, LIKE
+    }
+
+    private String table;
+    private String field;
+    private String lhsFunction;
+    private String rhsFunction;
+    private SimpleCondition condition;
+    private String value;
+</code></pre>
+
+<p>--</p>
+
+<pre><code>// This Filter is used to search multiple values at once
+@ApiModel(value = "multi", parent = Filter.class)
+public class MultiFilter extends Filter {
+
+    private enum MultiCondition {
+        BETWEEN, IN
+    }
+
+    private String table;
+    private String field;
+    private String lhsFunction;
+    private String rhsFunction;
+    private MultiCondition condition;
+    private List<String> values;
+</code></pre>
+
+<p>--</p>
+
+<pre><code>public class Select {
+
+    private String table;
+    private String field;
+    private String function;
+</code></pre>
+
+<p>--</p>
+
+<pre><code>public class Join {
+
+    private enum JoinType {
+        INNER_JOIN, LEFT_JOIN, CROSS_JOIN
+    }
+
+    private Filter on;
+    private String table;
+    private JoinType type;
+</code></pre>
+ID: 41003510
+Body: <p>i have a table1 Option </p>
+
+<pre><code>  ID  |option  | PreRequisite
+ -------------------------------------
+   1  | India  | null
+   2  | Japan  | null
+   3  | China  | null
+   4  | ABC    | Q1|1,Q2|2
+   5  | DEF    | Q1|1
+   6  | KLM    | Q1|1
+</code></pre>
+
+<p>i have another table2 </p>
+
+<pre><code>  Key | ParentOption |ChildOption
+ ---------------------------------
+   Q1 | INDIA        | EFG
+   Q1 | INDIA        | GHI
+   Q1 | JAPAN        | ABC
+   Q1 | JAPAN        | DEF
+   Q1 | INDIA        | KLM
+</code></pre>
+
+<p>so i have to merge this 2 tables and which ever child option is not present in table1 ,i have to insert that childoption along with PreRequisite updated to Q1|"ID of parent from the table 1"
+i.e
+ for "Q1 | India | EFG  " the new entry in table 1 should be</p>
+
+<pre><code>ID | option|  PreRequisite
+----------------------------
+ 7 |  EFG   | Q1|1
+</code></pre>
+
+<p>now if the childoption is already there in table1 ,i have to append the parentoption's id from table1 into prerequisite column .</p>
+
+<p>i.e for Q1 | JAPAN        | DEF
+row should get update to </p>
+
+<pre><code>ID  |option  | PreRequisite
+-------------------------------------
+ 1  | DEF   | Q1|1|2
+</code></pre>
+
+<p>for   Q1 | JAPAN        | ABC
+row should get update to </p>
+
+<pre><code>ID  |option  | PreRequisite
+-------------------------------------
+4  | ABC    | Q1|1|2,Q2|2
+</code></pre>
+
+<p>but for childoption which are already there in the table along with prerequisite filled with Q1|"parentOption's id",nothing should be updated.</p>
+
+<p>for   Q1 | INDIA        | KLM
+row should get update to </p>
+
+<pre><code>ID  |option  | PreRequisite
+-------------------------------------
+5  | KLM     | Q1|1
+</code></pre>
+
+<p>so the final result should be </p>
+
+<pre><code>  ID  |option  | PreRequisite
+ -------------------------------------
+   1  | India  | null
+   2  | Japan  | null
+   3  | China  | null
+   4  | ABC    | Q1|1|2,Q2|2
+   5  | DEF    | Q1|1|2
+   6  | KLM    | Q1|1
+   7  | EFG    | Q1|1
+   8  | GHI    | Q1|1
+</code></pre>
+ID: 3914161
+Body: <p>I want to find the average of the most recent x results. Is it possible to use an aggregate function on a limited number of results with sql server?</p>
+
+<p>Here is what I have tried and the errors I get:</p>
+
+<pre><code>select avg(top(100) convert(float, AnalysisData))
+from tab
+order by DatePerformed desc
+</code></pre>
+
+<blockquote>
+  <p>Msg 156, Level 15, State 1, Line 1
+  Incorrect syntax near the keyword
+  'top'.</p>
+</blockquote>
+
+<pre><code>select AVG(data)
+from (
+select top(100) convert(float, AnalysisData) As data
+from tab
+order by DatePerformed desc
+);
+</code></pre>
+
+<blockquote>
+  <p>Msg 102, Level 15, State 1, Line 7
+  Incorrect syntax near ')'.</p>
+</blockquote>
+
+<p>This is sql server 2008</p>
+ID: 38228017
+Body: <p>In a form on Ms ACCESS, a user can select a commodity (such as copper, nickel, etc.) from a list and a commodity price date from a list. <strong>A trailing 12 month average commodity price should then be calculated.</strong></p>
+
+<p>For example: the user selects Copper as commodity and February 1st 2010, 02/01/2010. I then want the average price to be calculated over the time period: [02/01/2009 - 02/01/2010].</p>
+
+<p>I'm not sure how to write this in query form. This is the current incomplete code;</p>
+
+<pre><code>SELECT Avg(CommPrices.Price) AS Expr1,
+FROM CommPrices
+WHERE (((CommPrices.Commodity)=[Forms]![Tool Should Cost]![List243]))
+AND CommPrices.DateComm = [Forms]![Tool Should Cost]![List55];
+</code></pre>
+
+<p>List243 is the list of commodities the user can select from, list55 is the list of dates the user can select. All data is obtained from the table CommPrices.</p>
+
+<p><strong>Note</strong>: the earliest dates in the column DateComm is 01/01/2008. So if the user selects a date for example 02/01/2008, then calculating the average over the past 12 months before 02/01/2008 won't be possible. I do want the code to still calculate the average using the dates available. (in the example it would just be the average over the past month)</p>
+
+<p><strong>Second Note</strong>: the column DateComm only has monthly dates for the first day of every month (e.g 01/01/2008, 02/01/2008, 03/01/2008). The dates listed in list55 can refer to different days in the month (e.g 03/16/2009), in that case I want the code to still calculate the past 12 month average using the closest commodity dates possible. So if the user selects date 03/16/2009, I want the code to calculate the  12 month average for 03/01/2008 - 03/01/2009.</p>
+ID: 54082599
+Body: <p>I am trying to toggle a relation in a single query where it deletes the relation if it already exists, otherwise it creates it. I could add a third column with a bool that toggles it but I would rather delete it.</p>
+
+<p><strong>Schema</strong></p>
+
+<pre><code>CREATE TABLE IF NOT EXISTS thread_subscription (
+    profile_id     INTEGER REFERENCES profile (id),
+    thread_id      INTEGER REFERENCES thread (id),
+    UNIQUE(profile_id,thread_id)
+)
+</code></pre>
+
+<p><strong>Query</strong></p>
+
+<pre><code>INSERT INTO thread_subscription (profile_id,thread_id)
+VALUES ($1,$2) ON CONFLICT (profile_id,thead_id)
+DO DELETE FROM thread_subscription
+WHERE profile_id = $1 AND thread_id = $2;
+</code></pre>
+ID: 41700423
+Body: <p>I have a column called <code>memo</code> under <code>transaction</code> table. I am looking for memos with keywords like 'PAYROLL' but not contains a single word 'PAY'. </p>
+
+<pre><code>SELECT DISTINCT memo FROM transaction WHERE memo LIKE '%PAYROLL%'
+</code></pre>
+
+<p>The query above could only finds those memo with "PAYROLL" within it. However, how can I exclude 'PAY'?</p>
+ID: 18498038
+Body: <p>For simplicity, let's say I have a table 'Car' in Sql Server. It has 2 columns. 'Id' is a uniqueidentifier/Guid and is the primary key. 'Name' is a nvarchar/string. The database will be for a lightly used app that peaks at maybe 10 concurrent users. 'Car' could have thousands of rows. It will be queried, inserted, and updated regularly.</p>
+
+<p>I know it's bad in general to have a clustered index on a Guid column, so my plan is to leave the table as a heap and have no clustered indexes. I'd have a non-clustered index on Id.</p>
+
+<p>In this very simple scenario, is there any reason I would regret not having a clustered index? If you say yes, please explain the reasoning behind your answer. I've seen posts where people say things like "I'd add an int column just to add a clustered index". I can't figure out why anyone would do that if you don't plan on querying against the int column anyways, what value does it add?</p>
+
+<p>Also for this example, please assume newsequentialid() isn't an option. I'm using Entity Framework model first and it's a pain to use (unless someone can point to an easy way to do this I missed). Also assume a Guid PK is a requirement (it's an existing system).</p>
+ID: 42216467
+Body: <p>I have the following data table:</p>
+
+<p>Table:</p>
+
+<pre><code>ID    Event
+A     1
+A     ?
+B     ?
+</code></pre>
+
+<p>I want to write a SQL query so that I can remove duplicate ID's with preference for actual values over '?'. I can also guarantee that the only duplicates are for IDs that have a regular event (value 1-9) as well as a '?' event. So in the case above, my query should return:</p>
+
+<pre><code>ID  Event
+A   1
+B   ?
+</code></pre>
+
+<p>I want my query to return the rows that match this description as well as all the columns for those rows. My attempt so far is a left join:</p>
+
+<pre><code>sel L.*
+from table L
+left join table R
+on L.ID = R.ID and
+(L.Event is null and R.Event is not null)
+where R.ID is null
+</code></pre>
+
+<p>This seems to partially work. It's able to remove duplicates but somehow for the case where there is a non duplicate ID like B with a '?" event in the above example, that row is removed. However, there are other cases where the same case is kept.</p>
+
+<p>Why is this happening? I would think that might join on condition is correct since I check for when</p>
+
+<pre><code>R.Event is not null
+</code></pre>
+
+<p>but something is evidently wrong in my logic. Any help would be greatly appreciated.</p>
+ID: 43799772
+Body: <p>I have a <code>user</code> table:</p>
+
+<pre><code>id, userID, name, postcode
+2   99      Bob   AAA BBB
+3   8384    Jim   CCC DDD
+</code></pre>
+
+<p>And I have a <code>user-keys</code> table:</p>
+
+<pre><code>id, userID, keyID, val
+1   435     3      1
+2   773     8      0
+3   99      2      1
+4   99      5      1
+5   99      2      1
+</code></pre>
+
+<p>Where <code>keyID</code> = 2 indicates that it is a staff member.  I want to get all the userIDs from <code>user</code> table that are not staff members.  So far I have the following SQL:</p>
+
+<pre><code>SELECT u.`userID` FROM `users` u
+WHERE u.`userID` IS NOT NULL AND u.`userID` != 0;
+</code></pre>
+
+<p>However this does not exclude all users that have an entry in <code>user-keys</code> table with a <code>keyID</code> value of 2 and <code>val</code> of 1.</p>
+
+<p>How can I perform this?</p>
+
+<p>Edit: I neglected to state that any user may have multiple entries in the <code>user-keys</code> table, and I just want one list of <code>userID</code> from the <code>user</code> table, So really the results I am looking for from the above tables would simply be 8384.</p>
+ID: 37847374
+Body: <p>I have this query:</p>
+
+<pre><code>$db
+->prepare("INSERT INTO
+             events (post_id, table_code, other_id, user_id, author_id, date_time )
+             select ?, 15, ?, ?, ?, UNIX_TIMESTAMP()
+              UNION ALL
+             select ?, 15, ?, ?, ?, UNIX_TIMESTAMP()
+               from (select 1) as a
+              where 1=?
+")->execute(array($answer_id, $answer_id, $author_ques_id, $author_ques_id,
+                  $answer_id, $answer_id, $author_ques_id, $author_ans_id,
+                  ($yourCondition?1:0) ));
+</code></pre>
+
+<p>Please focus on this line:</p>
+
+<pre><code>from (select 1) as a
+</code></pre>
+
+<p>My query works as well and all fine. </p>
+
+<p>I just remember I read somewhere there is a default-table-name <em>(something like <code>double</code>)</em> which I can use it instead of <code>(select 1) as a</code> in this case. Anybody knows what's that?</p>
+ID: 51642771
+Body: <p>I'm trying to do a really simple update of a row with a request like this one:</p>
+
+<pre><code>UPDATE MY_TABLE
+SET LINE_TX = 1000/(SELECT AMOUNT FROM MY_TABLE WHERE LINE_ID = 1 AND LINE_ORDER = 2)
+WHERE LINE_ID = 1 AND LINE_ORDER = 2;
+</code></pre>
+
+<p>Is there a way to do it with only <strong>one where clause</strong> ?</p>
+ID: 40558095
+Body: <p>I'm trying to build a rather complex query that I keep getting stuck. I'm thinking that this is the best way to append my table with the subsequent columns. I'm using SQL Server 2008 R2 for compatibility reasons with the server I need to access.  </p>
+
+<p>This is similar to what I have:</p>
+
+<pre><code>SELECT
+    FirstSet.PID
+    ,FirstSet.PNAME
+    ,FirstSet.PTYPE
+    ,FirstSet.CONTACT_DATE
+    ,FirstSet.P_Start_Time
+    ,FirstSet.P_End_Time
+    ,FirstSet.ShiftBlock
+    ,SecondSet.NumEncCompleted
+    ,SecondSet.NumEncScheduled
+FROM
+    (SELECT
+         a.PID, a.PNAME, a.PTYPE,
+         st.CONTACT_DATE,
+         MIN(st.SLOT_BEGIN_TIME) AS 'P_Start_Time',
+         MAX(st.SLOT_END_TIME) AS 'P_End_Time',
+         CAST(DATEDIFF(MINUTE , MIN(st.SLOT_BEGIN_TIME) , MAX(st.SLOT_END_TIME)) AS NUMERIC(18 , 2)) / 60 AS 'HoursWorkedInDay',
+         CASE
+            WHEN CAST(DATEDIFF(MINUTE , MIN(st.SLOT_BEGIN_TIME) , DATEADD(MINUTE, 30, MAX(st.SLOT_END_TIME))) AS NUMERIC(18 , 2)) / 60 BETWEEN 1 AND 5
+               THEN 1
+            WHEN CAST(DATEDIFF(MINUTE , MIN(st.SLOT_BEGIN_TIME) , DATEADD(MINUTE, 30, MAX(st.SLOT_END_TIME))) AS NUMERIC(18 , 2)) / 60 BETWEEN 5 AND 10
+               THEN 2
+         WHEN CAST(DATEDIFF(MINUTE , MIN(st.SLOT_BEGIN_TIME) , DATEADD(MINUTE , 30 , MAX(st.SLOT_END_TIME))) AS NUMERIC(18 , 2)) / 60 BETWEEN 10 AND     13 THEN 3
+             ELSE NULL
+        END AS 'ShiftBlock'
+    FROM
+        #SlotsTable st
+    LEFT JOIN
+        #VisitsTable vt ON st.PID = vt.PID
+    LEFT JOIN
+        #ARPB a ON st.CONTACT_DATE = a.SERVICE_DATE
+            AND st.PID = a.PID
+    WHERE
+        st.SLOT_BEGIN_TIME >= @Report_Start_Date
+        AND st.SLOT_BEGIN_TIME < @Report_End_Date
+    GROUP BY
+        st.CONTACT_DATE, a.PID, a.PNAME,
+        a.PTYPE) AS FirstSet
+INNER JOIN
+    (SELECT
+    a.PID
+   ,a.PNAME
+   ,st.CONTACT_DATE
+   ,vt.NumEncCompleted
+   ,vt.NumEncScheduled
+FROM
+    #SlotsTable st
+    LEFT JOIN #VisitsTable vt
+    ON st.PID = vt.PID
+    LEFT JOIN #ARPB a
+    ON st.CONTACT_DATE = a.SERVICE_DATE
+    AND st.PID = a.PID
+WHERE
+    st.SLOT_BEGIN_TIME >= @Report_Start_Date
+    AND st.SLOT_BEGIN_TIME < @Report_End_Date
+GROUP BY
+    a.PID
+   ,a.PNAME
+   ,st.CONTACT_DATE
+   ,vt.NumEncCompleted
+   ,vt.NumEncScheduled
+)
+AS SecondSet
+ON FirstSet.PROV_ID = SecondSet.PROV_ID
+ORDER FirstSet.PROV_ID
+</code></pre>
+
+<p>I think this is the approach I need to take, but right now I'm getting formatting errors.  Otherwise when I try to add in NumEncCompleted or NumEncScheduled into the Select query with the shift calculation I end up returning multiple results for each CONTACT_DATE seems to add in values for multiple PID as a single PID result. I have the following right before each temp table:</p>
+
+<pre><code>IF OBJECT_ID ('tempdb'..'#TempTable') IS NOT NULL
+DROP TABLE #TempTable
+</code></pre>
+
+<p>Any tips would be greatly appreciated. </p>
+ID: 36647824
+Body: <p>I have a table with various information and I need to select the values that: <br><br>
+1) have cod_anag_prov = 0 or = 2 <br>
+2) have a count(1)>1
+<br><br>
+and then set a flag to 1 for each and every single record that respects point 1 and 2 and has the minumum count(1) among all of the occurrences. <br>
+I thought of using the dense_rank function and made up this: <br><br></p>
+
+<pre><code>SELECT PDRA,
+    COD_DISTRIBUTORE_STARGAS,
+    ANNOMESE_RIF,
+   MAX_CNT,
+    MIN(MAX_CNT) KEEP (DENSE_RANK FIRST ORDER BY MAX_CNT) OVER (PARTITION BY PDRA) OCCORRENZA_MINORE
+    FROM
+    (SELECT PDRA,
+    COD_DISTRIBUTORE_STARGAS,
+    ANNOMESE_RIF,
+    COUNT(1) AS MAX_CNT
+  FROM STM_VOLUME_AGGR
+ WHERE (COD_ANAGR_PROV = 0
+  OR COD_ANAGR_PROV    = 2)
+   GROUP BY PDRA,
+    COD_DISTRIBUTORE_STARGAS,
+    ANNOMESE_RIF
+ HAVING COUNT(1)>1
+  ORDER BY PDRA);
+</code></pre>
+
+<p><br><br>
+So far (I THINK) I've been able to do what I said before. <br>
+Now, if I have results like these: <br></p>
+
+<pre><code>    34624200    1905    201305  6   6
+    34624200    83      201305  13  6
+    34624200    93      201305  14  6
+    34439201    1       201305  11  2
+    34439201    6       201305  2   2
+</code></pre>
+
+<p><br><br> and I want to set the flag to 1 for the rows:<br></p>
+
+<pre><code> 34624200   1905    201305  6   6
+ 34439201   6       201305  2   2
+</code></pre>
+
+<p><br><br> how could I do that?!
+<br> I know I've done something that's far more complex but right now my brain is melting xD (I'm fairly new to SQL)... <br>
+<br><br>
+UPDATE 1:
+Ok I've done it but surely I need to optimize it. The cost is 3.300.000 :S <br><br>
+This is my solution: <br></p>
+
+<pre><code>SELECT PDRA,
+    COD_DISTRIBUTORE_STARGAS,
+    ANNOMESE_RIF,
+   MIN(MAX_CNT),
+    NUMERO_OCCORRENZE FROM
+ (SELECT PDRA,
+    COD_DISTRIBUTORE_STARGAS,
+    ANNOMESE_RIF,
+   MAX_CNT,
+    MIN(MAX_CNT) KEEP (DENSE_RANK FIRST ORDER BY MAX_CNT) OVER (PARTITION BY PDRA) NUMERO_OCCORRENZE
+    FROM
+    (SELECT PDRA,
+    COD_DISTRIBUTORE_STARGAS,
+    ANNOMESE_RIF,
+    COUNT(1) AS MAX_CNT
+  FROM STM_VOLUME_AGGR
+ WHERE (COD_ANAGR_PROV = 0
+  OR COD_ANAGR_PROV    = 2)
+   GROUP BY PDRA,
+    COD_DISTRIBUTORE_STARGAS,
+    ANNOMESE_RIF
+ HAVING COUNT(1)>1
+  ORDER BY PDRA))
+  GROUP BY
+  PDRA, COD_DISTRIBUTORE_STARGAS, ANNOMESE_RIF, NUMERO_OCCORRENZE
+  HAVING MIN(MAX_CNT)=NUMERO_OCCORRENZE
+  ;
+</code></pre>
+
+<p><br><br> Obviously I'm not sure that this is the best solution (even if it works)...</p>
+ID: 14355807
+Body: <p>How we can we pass list of values as parameters in SQLCE?</p>
+
+<p>using the below code works (when directly passing list of values in query)</p>
+
+<pre><code>    SqlCeCommand cmd = string.Format("Select VMID from Booking where (VMID in ({0})",
+                       selectedVMs );
+    SqlCeManager.OpenSqlConnection();//my custom code to open sql connection
+    sqlCmd = new SqlCeCommand(cmd, SqlCeManager.sqlConn);
+</code></pre>
+
+<p>But the below code does not work ( when passing the list of values using the parameters).</p>
+
+<pre><code>    SqlCeCommand cmd = "Select VMID from Booking where (VMID in (@VMIDs))";
+    SqlCeManager.OpenSqlConnection();//my custom code to open sql connection
+    sqlCmd.Parameters.Add("@VMIDs", string.Join(",", selectedVMs));
+    sqlCmd = new SqlCeCommand(cmd, SqlCeManager.sqlConn);
+</code></pre>
+
+<p>The error i get is <strong>"@IDs : 8,7 - Input string was not in a correct format."</strong></p>
+
+<p>What am i missing here ?</p>
+ID: 44514292
+Body: <p>I have a table which contains a field BEGDATE, which is a varchar2 and contains values such as "20170405142030". I am trying to create a view which contains two fields.
+The first field is the year (e.g:2017), and second field is the semester. The semester is based on the month. </p>
+
+<pre><code>when the month is : 01 or 02 or 03 or 04 --> then semester contains value:sem1
+when the month is : 05 or 06 or 07 or 08 --> then semester contains value:sem2
+when the month is : 09 or 10 or 11 or 12 --> then semester contains value:sem3.
+</code></pre>
+
+<p>I have this simple query for now :</p>
+
+<pre><code> CREATE VIEW V_EMP AS
+    SELECT SUBSTR(BEGDATE, 1, 4) AS ANNEE,SUBSTR(BEGDATE, 5, 2)
+    FROM EMP
+</code></pre>
+
+<p>but I am not sure how to seperate the years and relate the semesters based on the year.
+Any help please?</p>
+ID: 13907857
+Body: <p>I have a query which basically finds lastcost of certain item on certain date range.</p>
+<pre><code>select first 1 lastcost from stock
+where itemid = :itemid and date > :startdate and date < :enddate
+order by date desc
+</code></pre>
+<p>This query takes seconds to complete on millions of records because ">" does not use index. Would it be faster if I split the query by year/month and iterate until it reach startdate (with assumption 1 mil records per month)?</p>
+<pre><code>while (endate > startdate) do
+begin
+  var_year = extract(year from :endate);
+  var_month = extract(month from :endate);
+  select first 1 lastcost from stock
+  where itemid = :itemid and year=:var_year and month=:var_month
+  order by date desc
+  enddate = dateadd (-1 month to enddate);
+end
+</code></pre>
+<p>I don't have access to Firebird this couple of days, so I haven't been able to try this myself.</p>
+ID: 58625400
+Body: <p>Given a table:</p>
+
+<pre><code>#  Id           Val
+1  1111111111   Andre
+2  1111111111   Bart
+3  1111111111   Corry
+4  2222222222   Donald
+5  2222222222   Eric
+6  3333333333   Fiona
+</code></pre>
+
+<p>I want to select the table with an indicator: to group rows which have the same id, namely get something like:</p>
+
+<pre><code>#  Id           Val
+1  1111111111   Andre
+1  1111111111   Bart
+1  1111111111   Corry
+2  2222222222   Donald
+2  2222222222   Eric
+3  3333333333   Fiona
+</code></pre>
+
+<p>In this I came up with the solution: </p>
+
+<pre><code>SELECT
+(
+  row_number() OVER (ORDER BY id) - row_number() OVER (PARTITION BY id ORDER BY id) + 1
+) nGroupedToRow,
+row_number() OVER (ORDER BY id) nRow,
+row_number() OVER (PARTITION BY id ORDER BY id) nNumDupl,
+   id,
+   val
+FROM table1
+</code></pre>
+
+<p>which produces:</p>
+
+<pre><code>nGroupedToRow nRow  nNumDupl Id           Val
+1             1     1        1111111111   Andre
+1             2     2        1111111111   Bart
+1             3     3        1111111111   Corry
+4             4     1        2222222222   Donald
+4             5     2        2222222222   Eric
+6             6     1        3333333333   Fiona
+</code></pre>
+
+<p>Thought this may help someone... and maybe someone can improve on it... maybe a similar question has been asked but I couldn't find it though other solutions on stack-overflow lead me to this one...</p>
+
+<p><a href="http://sqlfiddle.com/#!18/b52aba/1" rel="nofollow noreferrer">http://sqlfiddle.com/#!18/b52aba/1</a></p>
+ID: 43061292
+Body: <p>I am using an Excel (2013) table in one workbook (workbook A) and I am using SQL INSERT INTO to take a whole row of data from Workbook A to an identical Excel table in Workbook B. Workbook B will typically be closed during this operation, so using a db connection (read and write) and SQL are the best route for this. I am using the Native SQL engine within Excel, not an external db engine.</p>
+
+<p>The Excel table in Workbook A has 73 fields, and these contain a mixture of text, numbers and dates (DMYHMS), although the table is mostly set up for General formats. Workbook B is the central database for a collection of Workbook A's which connect to it. Currently, I am only testing one connection from Workbook A to Workbook B.</p>
+
+<p>In Workbook A, when I execute the SQL <code>INSERT INTO</code> I get an error:</p>
+
+<blockquote>
+  <p>“Data type mismatch in criteria expression.” (Err=-2147217913)</p>
+</blockquote>
+
+<p>Upon a careful process of elimination I can now conclude that there is one field (the 71st field) from Workbook A which is causing the problem, and this is “LASTMOD_BY”, which is a userid, i.e. ‘12345678’, but which, for some unknown reason, Workbook B expects to be a date. This is especially odd as I have a SUB_BY field (Submitted By) which is also a userid ‘12345678’ and this is accepted as a text string. Why does Excel Table then think the same data for LASTMOD_BY should be a date?!</p>
+
+<p>Reading many of the posts here, most users seem to want a string to be a date: I want the string to stay as a string!</p>
+
+<p>For the life of me I have researched and tried everything to get round this problem, but I’m out of ideas!</p>
+
+<p>For the record I have tried the following, but without success:</p>
+
+<ol>
+<li>Making sure Workbook A and Workbook B LASTMOD_BY field are set to
+General</li>
+<li>Making sure Workbook A and Workbook B LASTMOD_BY field are set to
+Text</li>
+<li>Making the data in the LASTMOD_BY field in Workbook A numeric and
+then, later, a text field (as a number, LASTMOD_BY throws an
+‘Overflow’ error as the userid is too big to be a date value)</li>
+<li>Copying another table field, which is accepted as a text field, into
+the LASTMOD_BY column and renaming it as LASTMOD_BY, and deleing the
+old LASTMOD_BY column.</li>
+<li>Inserting in Workbook A and Workbook B another field called
+LASTMODBY in the column before LASTMOD_BY and supplying LASTMODBY
+the userid and omitting LASTMOD_BY from the SQL statement (Excel
+still expected LASTMODBY to be a date!)</li>
+<li>Testing all the values in the table cells to ensure the correct data
+type is detected and then ensuring it is correctly reflected in the
+SQL syntax (i.e. if a date then format as ‘date’; if a text format
+as a ‘text’; if a number format as number (no single quotes))</li>
+<li>Missing out LASTMOD_BY from the INSERT INTO statement (which DID
+work) and then adding a separate UPDATE statement to set the
+LASTMOD_BY field (which DIDN’T work).</li>
+</ol>
+
+<p>How do I get the Excel table in Workbook B to accept a userid (‘LASTMOD_BY’) as a text and not a date?</p>
+
+<p>This is driving me nuts and I am beginning to conclude that Excel Tables, when used with the embedded SQL engine, have a bug.</p>
+
+<p>For those who need to see the SQL, here it is:</p>
+
+<pre><code>INSERT INTO [CQDB$] (ProductQ, Version, QID_1, QID_2, QID_3, QID_4, QID_5, QID_6, QID_7, QID_8, QID_9, QID_10, QID_11, QID_12, QID_13, QID_14, QID_15, QID_16, QID_17, QID_18, QID_19, QID_20, QID_21, QID_22, QID_23, QID_24, QID_25, QID_26, QID_27, QID_28, QID_29, QID_30, QID_31, QID_32, QID_33, QID_34, QID_35, QID_36, QID_37, QID_38, QID_39, QID_40, QID_41, QID_42, QID_43, QID_44, QID_45, QID_46, QID_47, QID_48, QID_49, QID_50, QID_51, QID_52, QID_53, QID_54, QID_55, QID_56, QID_57, QID_58, QID_59, QID_60,  QID_61, QID_62, QID_63, QID_64, QID_65, SUB_DMYHM, SUB_BY, LASTMOD_DMYHM, LASTMOD_BY, RECSTATUS, SubMonth)
+VALUES('NonBank', 6, 98765432, ‘Mr Smith',12348765,’My Insurance plan','0',’My Local Branch','0','0','29-Sep-16','30-Dec-09’, '0', '0', 'No', '0', '0', '0', '0', '0', '0', '0', 'No', 'Yes', '0', '0', '0', '0', '0', '0', 'N/A', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', 12345678, ‘28-Sep-16 11:09:00', '0', '0', ‘28-Sep-16 11:09:29', 12345678, ‘28-Sep-16 11:09:29', 12345678, 'FAIL: To Follow-up',’01-Sep-16')
+</code></pre>
+
+<p>FYI the SQL is built up using VBA. What you see above is my handed edited version (to remove any real data). If you should spot a missing/extra comma etc, it’s probably from my manual edit, not the generated SQL!</p>
+
+<p>I really appreciate if anyone can solve this for me!</p>
+
+<p>Cheers</p>
+ID: 35306259
+Body: <p>I have a requirement to group the data day-wise from 8:00 AM today to 7:59 AM the next day as 1 full day.</p>
+
+<p>For example from the below table:</p>
+
+<pre><code>SoldDatetime           Qty
+Dec 20,2015 12:05 AM    1
+Dec 20,2015 1:05 AM     2
+Dec 20,2015 7:05 AM     3
+Dec 20,2015 8:05 AM     4
+Dec 20,2015 10:05 AM    5
+Dec 20,2015 11:05 PM    6
+Dec 21,2015 12:05 AM    7
+Dec 21,2015 1:05 AM     8
+Dec 21,2015 7:05 AM     9
+Dec 21,2015 8:05 AM     10
+Dec 21,2015 10:05 AM    11
+Dec 21,2015 11:05 PM    12
+Dec 22,2015 12:05 AM    13
+Dec 22,2015 1:05 AM     14
+Dec 22,2015 7:05 AM     15
+Dec 22,2015 8:05 AM     16
+Dec 22,2015 10:05 AM    17
+Dec 22,2015 11:05 PM    18
+Dec 23,2015 12:05 AM    19
+Dec 23,2015 1:05 AM     20
+Dec 23,2015 7:05 AM     21
+Dec 23,2015 8:05 AM     22
+Dec 23,2015 10:05 AM    23
+Dec 23,2015 11:05 PM    24
+Dec 24,2015 12:05 AM    25
+Dec 24,2015 1:05 AM     26
+Dec 24,2015 7:05 AM     27
+Dec 24,2015 8:05 AM     28
+Dec 24,2015 10:05 AM    29
+Dec 24,2015 11:05 PM    30
+Dec 25,2015 12:05 AM    31
+Dec 25,2015 1:05 AM     32
+Dec 25,2015 7:05 AM     33
+Dec 25,2015 8:05 AM     34
+Dec 25,2015 10:05 AM    35
+Dec 25,2015 11:05 PM    36
+</code></pre>
+
+<p>If I have to run a query to filter for date range Dec 21,2015 8:00 AM to Dec 25,2015 7:59 AM. I need the output in below format</p>
+
+<pre><code>SoldDateRange                               Qty
+Dec 20,2015 8:00 AM - Dec 21,2015 7:59AM    39
+Dec 21,2015 8:00 AM - Dec 22,2015 7:59AM    75
+Dec 22,2015 8:00 AM - Dec 23,2015 7:59AM    111
+Dec 23,2015 8:00 AM - Dec 24,2015 7:59AM    147
+Dec 24,2015 8:00 AM - Dec 25,2015 7:59AM    183
+</code></pre>
+
+<p>Can someone help with the SQL query for this? Thanks in advance</p>
+ID: 66963347
+Body: <pre><code>with cte as
+(
+    select trd_nbr,[date],sum(case when txn_typ='A' then abs(amount) else 0 end)
+     amountforA,
+    sum(case when txn_typ='B' then abs(amount) else 0 end) amountforB,
+    sum(case when txn_typ='C' then abs(amount) else 0 end) amountforC
+    from table1
+    group by trd_nbr,[date]
+     )
+    select trd_nbr,[date],
+      (case when amountforA=amountforB and amountforB=amountforC then amountforC
+    else amountforA-amountforC end) Amount,
+     (case when amountforA=amountforB and amountforB=amountforC then 'M' else
+      'NM' end) Matched
+      from cte WHERE amountforA>0 and amountforB>0 and amountforC>0
+</code></pre>
+<p>How to use above query in a stored procedure?</p>
+<pre><code>create proc proc name()
+    begin
+    select amount, matched ,...from table1
+  where condition..
+union all
+select column1, column2.... from table2
+    where condition..
+    end;
+</code></pre>
+<p>Here amount and matched column are taking from with clause. how to use it..</p>
+ID: 64781421
+Body: <p>I am a newbie to SQL and I am trying to add conditions in my SQL query.</p>
+<p>I have 4 product pricing file for each year and another table for products.</p>
+<pre><code>price_table_2020
+price_table_2019
+price_table_2019
+</code></pre>
+<p>All the tables have the data as follows</p>
+<p><code>price_table_2020</code>:</p>
+<pre><code>product  price   product_description
+-------------------------------------
+ball      100    plastic ball
+ink        80    ink for pen
+pen      1000    pen
+bucket    200    bucket
+</code></pre>
+<p><code>price_table_2019</code>:</p>
+<pre><code>product  price   product_description
+------------------------------------
+ball      90     plastic ball
+ink       70     ink for pen
+pen      900     pen
+bucket   100     bucket
+</code></pre>
+<p><code>price_table_2018</code>:</p>
+<pre><code>product  price   product_description
+-------------------------------------
+ball      80     plastic ball
+ink       60     ink for pen
+pen      800     pen
+bucket   300     bucket
+</code></pre>
+<p>Product table looks like this:</p>
+<pre><code>product invoice_year
+---------------------
+pen     2019
+ball    2020
+ink     2020
+</code></pre>
+<p>Depending upon the invoice year, I am supposed to get the respective product's price from the respective tables.</p>
+<p>Expected output as below:</p>
+<pre><code>product invoice_year   price
+----------------------------
+pen     2019           900
+ball    2020           100
+ink     2020            80
+</code></pre>
+<p>I am able to get the price from one of the table as below</p>
+<pre><code>select A.price, B.product, B.product_description
+from product A
+inner join price_table_2020 B on A.product = B.product
+</code></pre>
+<p>Can someone help how to do if I have to  include the logic based on <code>product.invoice_year</code>?  Thanks.</p>
+ID: 73649318
+Body: <p>I have a table like this:</p>
+<div class="s-table-container">
+<table class="s-table">
+<thead>
+<tr>
+<th>Id 1</th>
+<th>Id 2</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+<tr>
+<td>001</td>
+<td>AAA</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If I do a select query like</p>
+<pre class="lang-sql prettyprint-override"><code>SELECT id1,id2,sum(amount),count(*) from table group by id1,id2;
+</code></pre>
+<p>I get the answer like;</p>
+<pre class="lang-none prettyprint-override"><code>001 |AAA |100 |10
+</code></pre>
+<p>What I want to do is split this into two aggregates, so that the first 8 rows will have one aggregate sum and the next 2 should have the sum of next two rows [<em>8 is the cut off</em>].</p>
+<p>For example, the answer should be like:</p>
+<pre class="lang-none prettyprint-override"><code>001 |AAA |80  |8
+001 |AAA |20  |2
+</code></pre>
+<p>Is it possible to achieve this?</p>
+<p>As mentioned in comments, the order of 8 rows+2 rows doesn't matter just that the records in both batches be mutually exclusive. Thanks @SadlyFullStack for the answer!</p>
+ID: 61590370
+Body: <p>I'm new to SQL and I've been having trouble putting together this query,
+the table that I have is like this </p>
+
+<pre><code>[ItemID] [int]
+[ItemName] [varchar](50)
+[ItemType] [varchar](50)
+[Original_Price] [money]
+[Retail_Price] [money]
+[MonthlySales] [int]
+[YearlySales] [int]
+</code></pre>
+
+<p>I need to find the profit made Monthly and Yearly on 'WaterBottle' which is under ItemName</p>
+
+<p>I tried this but I keep getting errors and I know it the way I'm putting it together but I'm not sure how to do it the right way.</p>
+
+<pre><code>    SELECT  [Profit] * [MonthlySales] AS MonthlySales,
+    SELECT  [Profit] * [YearlySales] AS YearlySales,
+    ITEM
+        (
+        SELECT      SUM([Retail_Price]-[Original_Price]) AS Profit, ItemName
+        FROM        Menu
+        WHERE ItemName = 'WaterBottle '
+        GROUP BY    ItemName
+        )
+</code></pre>
+ID: 64077159
+Body: <p>I am trying to get the result of the query as JSON.
+My idea is to get all items of the menu inside each category
+The JSON that I need is like this:</p>
+<pre><code>{
+  "menu": {
+      "category": [
+          {
+            "id": 1,
+            "description": "Category 1 Description",
+            "items" : [
+                {
+                  "id" : 1,
+                  "item_name" : "Item name 1",
+                  "price": 200
+                },
+                {
+                  "id": 2,
+                  "item_name" : "Item name 1",
+                  "price": 200
+                }
+              ]
+          },
+          {
+            "id": 2,
+            "description": "Category 1 Description",
+            "items": [
+                {
+                  "id": 1,
+                  "item_name" : "Item name 1",
+                  "price": 200
+                },
+                {
+                  "id": 2,
+                  "item_name" : "Item name 1",
+                  "price": 200
+                },
+                {
+                  "id": 3,
+                  "item_name" : "Item name 1",
+                  "price": 200
+                }
+              ]
+          }
+        ]
+  }
+}
+</code></pre>
+<p>SQL Fiddle image: <a href="https://i.stack.imgur.com/UdxAJ.png" rel="nofollow noreferrer">SQL Fiddle</a>
+The table that I got actually:</p>
+<pre><code>-- ----------------------------
+-- Table structure for menu_category
+-- ----------------------------
+DROP TABLE IF EXISTS `menu_category`;
+CREATE TABLE `menu_category` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `description` varchar(255) NOT NULL,
+  `image` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for menu_items
+-- ----------------------------
+DROP TABLE IF EXISTS `menu_items`;
+CREATE TABLE `menu_items` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_category` int DEFAULT NULL,
+  `item_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `small_description` varchar(255) DEFAULT NULL,
+  `description` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `price` decimal(10,2) DEFAULT NULL,
+  `rating` decimal(10,2) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8;
+
+SET FOREIGN_KEY_CHECKS = 1;
+</code></pre>
+<p>I have already tried few queries but without success.
+How can I write the query to get the JSON like the one that I posted?
+Thanks in advance!</p>
+ID: 12100956
+Body: <p>First one is the native SQL query which is going fine but on active record it is giving not showing  nothing regarding player table. Player.name attribute is not visible although I have given access to both Batsman and Player model file </p>
+
+<pre><code>SELECT
+    players.name, batsmen.*
+FROM
+    batsmen
+INNER JOIN
+    players ON players.id = batsmen.player_id
+WHERE
+    league_id = 13
+
+Batsman.joins(:player).where('league_id = ?',13).select('players.name')
+</code></pre>
+
+<p>Here are the models</p>
+
+<pre><code> class Batsman < ActiveRecord::Base   attr_accessible :fours,:name, :siz, :ave,:batsmenViaLeagues, :match, :league_id, :bestf, :fifty, :hights, :hundred, :innings, :nout, :player_id, :runs, :sr, :zero  belongs_to :player  has_many :leagues
+
+
+class Player < ActiveRecord::Base
+  attr_accessible :image, :name   end
+</code></pre>
+ID: 9189158
+Body: <p>OK, at the first glance, it seems that it must be more efficient to use <code>SQLPrepare</code>+<code>SQLBindParameter</code>+<code>SQLExecute</code> than format string (e.g. with <code>CString::Format</code>) and pass the whole complete query string to <code>SQLExecDirect</code>. If not, why would there exist the second method (<code>SQLPrepare</code>+<code>SQLBindParameter</code>+<code>SQLExecute</code>) at all?</p>
+
+<p>BUT... here is what I think: The driver has sooner or later (I suspect later, but anyway...) convert the parameters (that I feed it with <code>SQLBindParameter</code>) into string representation right? (Or maybe not?) So if I make this formatting in my application (<code>printf</code>-like formatting), will I have any loss in performance?</p>
+
+<p>One thing I suspect is that when the connection is over the network, passing parameters as raw data and then formatting them at server end might decrease the network traffic, instead of passing preformatted query strings, but lets ignore the network traffic for a moment. If not that, is there any performance gain in using <code>SQLPrepare</code>+<code>SQLBindParameter</code>+<code>SQLExecute</code> instead of formatting full query string in application and then using <code>SQLExecDirect</code>?</p>
+
+<p>For me using <code>SQLExecDirect</code> is simpler and more convenient, so I need good answer on whether (and if) I should opt to another approach.</p>
+
+<p><strong>Important</strong>: If you will say that <code>SQLPrepare</code>+<code>SQLBindParameter</code>+<code>SQLExecute</code> approach will give better performance, I'd like to know <strong>how much</strong>! I don't mind theoretical assumptions, I'd like to know when is it worth practically? My current use-case is not very db-intensive, I won't have more than 100 inserts/updates per second, is it ok to use <code>SQLExecDirect</code>? In what scenarios - if ever - do I have to use <code>SQLPrepare</code>+<code>SQLBindParameter</code>+<code>SQLExecute</code>?</p>
+ID: 63360087
+Body: <p>still learning about SSIS</p>
+<p>I have an excel source in SSIS, I need to create a case statement based on one of the columns <code>[Teacher]</code></p>
+<p>but as a derived column (as it does not work in the SQL statement)</p>
+<p>the normal SQL would be</p>
+<pre><code>CASE WHEN [Teacher] like '%A%' then [Teacher] else null end as [Teacher]
+</code></pre>
+<p>I have tried to look for examples, but can't find any with use of the like '%A%'</p>
+<p>please help</p>
+ID: 29042351
+Body: <p>I am trying to return all instances in a Customers table where the statustype= 'dc' then for those results, the count on FC is > 1 and the Count on Address1 is 1.</p>
+
+<p>IE:</p>
+
+<pre><code>FC    Address1
+111    abc
+111    cde
+432    qqq
+432    qqq
+</code></pre>
+
+<p>I need the 111 FC results back because their address1 is different.  But I don't need the 432 FC results back because there is more than 1 Address for that FC</p>
+
+<pre><code> SELECT *
+  FROM Customers
+  where FC IN( select FC from Customers where StatusType= 'dc'
+  group by FC having COUNT(FC) > 1 and COUNT(Address1) < 2
+
+)
+  order by FC, Address1
+</code></pre>
+
+<p>I also tried = 1 instead of < 2</p>
+ID: 15106247
+Body: <p>I am using a query to get different rows instead of semicolon-seprated values.</p>
+<p>The table looks like this:</p>
+<pre><code>row_id  aggregator
+1       12;45
+2       25
+</code></pre>
+<p>Using the query I want the output to look like:</p>
+<pre><code>row_id  aggregator
+1       12
+1       45
+2       25
+</code></pre>
+<p>I am using the following query:</p>
+<pre><code>SELECT
+DISTINCT ROW_ID,
+REGEXP_SUBSTR(AGGREGATOR,'[^;]+',1,LEVEL) as AGGREGATOR
+FROM DUMMY_1
+CONNECT BY REGEXP_SUBSTR(AGGREGATOR,'[^;]+',1,LEVEL) IS NOT NULL;
+</code></pre>
+<p>which it is very slow even for 300 records, and I have to work with 40000 records.</p>
+ID: 21292469
+Body: <p>i have wrote query to calculate TOTAL WORK TIME and Overtime of an employee based on Intime and outTime but can't figure out to put another column 'IsAbsent'. e.g. if person doesn't come on any specific date than his record will not be present for that specific date so then new column IsAbsent should contain ABSENT otherwise Present.</p>
+
+<p>Query:</p>
+
+<pre><code>with times as (
+SELECT    t1.EmplID
+        , t3.EmplName
+        , min(t1.RecTime) AS InTime
+        , max(t2.RecTime) AS [TimeOut]
+        , cast(min(t1.RecTime) as datetime) AS InTimeSub
+        , cast(max(t2.RecTime) as datetime) AS TimeOutSub
+        , t1.RecDate AS [DateVisited]
+FROM  AtdRecord t1
+INNER JOIN
+      AtdRecord t2
+ON    t1.EmplID = t2.EmplID
+AND   t1.RecDate = t2.RecDate
+AND   t1.RecTime < t2.RecTime
+inner join
+      HrEmployee t3
+ON    t3.EmplID = t1.EmplID
+group by
+          t1.EmplID
+        , t3.EmplName
+        , t1.RecDate
+)
+SELECT EmplID
+,EmplName
+,InTime
+,[TimeOut]
+,[DateVisited]
+,convert(char(5),cast([TimeOutSub] - InTimeSub as time), 108) totaltime
+,convert(char(5), case when TimeOutSub - InTimeSub >= '08:01' then
+cast(TimeOutSub - dateadd(hour, 8, InTimeSub) as time) else '00:00' end, 108) as overtime
+FROM times
+</code></pre>
+
+<p><img src="https://i.stack.imgur.com/1dOMi.png" alt="enter image description here"></p>
+ID: 67717349
+Body: <p>My task is to add 10 to salary when an employee has a new education</p>
+<p>This is my trigger now:</p>
+<pre><code>CREATE TRIGGER t BEFORE INSERT
+ON mydb.employee_has_edu FOR EACH ROW
+UPDATE mydb.employee
+SET employee.salary = employee.salary + 10
+</code></pre>
+<p>The database schema looks like this:
+<a href="https://i.stack.imgur.com/M8d5r.png" rel="nofollow noreferrer"><img src="https://i.stack.imgur.com/M8d5r.png" alt="enter image description here" /></a></p>
+ID: 67514765
+Body: <p>Given the following query</p>
+<pre><code>SELECT
+    DATEADD(DAY, DATEDIFF(DAY, 0, [Created]), 0) [Date],
+    [Type], COUNT(*) as [Total]
+FROM
+    Submissions
+WHERE
+    [Offer] = 'template1'
+GROUP BY
+    DATEADD(DAY, DATEDIFF(DAY, 0, [Created]), 0),
+    [Type]
+ORDER BY 1;
+</code></pre>
+<p>I get the following output:</p>
+<pre><code>Date                    Type                 Total
+----------------------- -------------------- -----------
+2021-04-30 00:00:00.000 Online               1
+2021-05-01 00:00:00.000 Mail                 1
+2021-05-01 00:00:00.000 Online               2
+2021-05-10 00:00:00.000 Mail                 1
+</code></pre>
+<p>My goal is to ensure that for each date, both types are summarized. In the event that no rows for a given type exist, I'd like to show 0 instead of missing the row entirely. How can I reform the query so that, for example, 2 rows exist for 2021-04-30, one with type Online as shown, and one with type Mail with a total of 0?</p>
+<p>I got it working using something like below, but this seems like a pretty brute force way of going about it.</p>
+<pre><code>SELECT [Date], [Type], [Total] FROM
+(
+    SELECT
+        DATEADD(DAY, DATEDIFF(DAY, 0, [Created]), 0) [Date],
+        [Type]
+    FROM
+        Submissions
+    WHERE [Offer] = 'template1'
+ ) t1
+PIVOT (
+    COUNT([Type])
+    FOR [Type] in ([Mail],[Online])
+) p
+UNPIVOT
+(
+    [Total] FOR [Type] in ([Mail],[Online])
+) p2
+</code></pre>
+<p>This results in what I am looking for:</p>
+<pre><code>Date                    Type                Total
+----------------------- ------------------- -----------
+2021-04-30 00:00:00.000 Mail                0
+2021-04-30 00:00:00.000 Online              1
+2021-05-01 00:00:00.000 Mail                1
+2021-05-01 00:00:00.000 Online              2
+2021-05-10 00:00:00.000 Mail                1
+2021-05-10 00:00:00.000 Online              0
+</code></pre>
+
+ID: 17350910
+Body: <p>I want to perform the exact sql query:</p>
+
+<pre><code>select * from table where field1 = 'x' or field2 = 'x' or field3 = 'x'
+</code></pre>
+
+<p>So far, I can only fetch one field in the entity:</p>
+
+<pre><code>NSArray *products = [Product MR_findByAttribute:@"id" withValue:categoryID];
+</code></pre>
+
+<p>Let's say I want to fetch <code>id</code> and <code>name</code> fields for categoryID, how can I do that in MagicalRecord?</p>
+
+<p>I can do that by:</p>
+
+<pre><code>NSArray *productsByID = [Product MR_findByAttribute:@"id" withValue:categoryID];
+NSArray *productsByName = [Product MR_findByAttribute:@"name" withValue:categoryID];
+</code></pre>
+
+<p>Isn't there a one line solution instead? because when dealing with a lot of fields, that will become a bit complicated.</p>
+ID: 44294638
+Body: <p>I have a query with </p>
+
+<pre><code>STANDARD_HASH(Column1|Column2|ColumnN, 'MD5') AS HashValue
+</code></pre>
+
+<p>for each row in a table. </p>
+
+<p>Is it possible to GROUP by ColumnX and produce a Aggregate of the hash values? </p>
+
+<p>I've tried LISTAGG but unfortunately that results in too large a concatenation to hash without error (it's possible I'm not applying this correctly though). </p>
+
+<p>PSEUDO ORACLE presentation of what I'd like to achieve:</p>
+
+<pre><code>SELECT ColumnX, <b>UNKNOWN_AGGREGATE_FUNC</b>(STANDARD_HASH(Column1|Column2|ColumnN, 'MD5'))
+FROM TableY
+GROUP BY ColumnX</code></pre>
+
+<p>Essentially my reasoning for this, is ideally I'd like to batch up, by ColumnX,the hash values so that I can transport the batch results over the wire for comparison with an external system and therefore not necessarily have to transport every row in the event the batches match.  </p>
+ID: 37569849
+Body: <p>I was wondering what would be the way to go about setting up a standalone external SQL server so that all my programs can connect to it for testing and developing. Any help, even if it's yelling at me saying I'm posting on the wrong site is helpful in pointing me in the right direction thank you.</p>
+
+<p>EDIT------
+Just for clarification MySQL or SQL is acceptable with MySQL being preferred.</p>
+ID: 4584020
+Body: <p>These are the (pseudo) models I've got.</p>
+
+<pre><code>Blog:
+  name
+  etc...
+
+Article:
+  name
+  blog
+  creator
+  etc
+
+User (as per django.contrib.auth)
+</code></pre>
+
+<p>So my problem is this: I've got two users. I want to get all of the articles that the two users published on the <em>same</em> blog (no matter which blog). I can't simply filter the Article model by both users, because that would yield the set of Articles created by both users. Obviously not what I want. but can I filter somehow to get all of the articles where a <em>field</em> of the object matches between the two querysets?</p>
+ID: 43197696
+Body: <p>I need to use Netsute SQL expressions on a custom field.
+There are certain criteria that the field needs to follow;</p>
+
+<ul>
+<li><p>If the cell contains only 1 (or none) capital letters, return the
+first 2 characters, capitalized.</p></li>
+<li><p>If the cell contains 2 (or more) capital letters, return only these.</p></li>
+<li><p>Also, If the cell contains a forward slash '/' then include the<br>
+forward slash as well.</p></li>
+</ul>
+
+<p>I will give some examples;</p>
+
+<pre><code>Light Blue
+Dark Navy
+Yellow
+BlacK/ReD
+blue check
+WHite/NAvy/GreY
+berry
+</code></pre>
+
+<p>should become</p>
+
+<pre><code>LB
+DN
+YE
+BK/RD
+BL
+WH/NA/GY
+BE
+</code></pre>
+
+<p>I know this might be easier to accomplish with suite script, but I don't have access to it, so I have to try and make it work with SQL and formulas.</p>
+ID: 62668945
+Body: <p>I want to apply aggregation function grouping by the <code>DiscriminatorColumn</code> in JPQL.</p>
+<p>For example, I want to calculate the sum of calories for each of "grain", "vegetable", ...., which are subclasses of "food" (the code snippet is given below).
+I can calculate that by native sql, i.e.<code>SELECT food_type, SUM(calorie) FROM food GROUP BY food_type;</code>. But for inter-database compatibility I want to write it in JPQL.</p>
+<p>Do you have any suggestions? Thanks!</p>
+<pre><code>@Entity
+@Inheritance
+@DiscriminatorColumn(name = "FOOD_TYPE")
+@Table
+public abstract class Food {
+  @Id
+  Long foodId;
+  @Column
+  String name;
+  @Column
+  Double calorie;
+}
+
+@Entity
+@DiscriminatorValue("GRAIN")
+public class Grain extends Food {
+  // some fields
+}
+
+@Entity
+@DiscriminatorValue("VEGETABLE")
+public class Vegetable extends Food {
+  // some fields
+}
+</code></pre>
+ID: 68953488
+Body: <p>I have implemented a DB where I have two one-to-many relationships but it would seem that room does not allow it. Is that so?</p>
+<p>The entities are:</p>
+<pre><code>@Entity(tableName = "arete_sheet")
+data class EAreteSheet(
+    @PrimaryKey val id: Long,
+    @ColumnInfo(name = "sheet") val form: Sheets,
+    @ColumnInfo(name = "version") val version: Int,
+)
+
+@Entity(tableName = "arete_sheet_paragraph")
+data class EAreteSheetParagraph(
+    @PrimaryKey val id: Long,
+    @ColumnInfo(name = "arete_sheet_id") val sheet: Long,
+    @ColumnInfo(name = "name") val name: String
+)
+
+@Entity(tableName = "arete_sheet_form")
+data class EAreteSheetForm(
+    @PrimaryKey val id: Long,
+    @ColumnInfo(name = "arete_sheet_paragraph_id") val paragraph: Long,
+    @ColumnInfo(name = "fieldType") val fieldType: FieldType,
+    @ColumnInfo(name = "cell") val cell: String,
+    @ColumnInfo(name = "label") val label: String
+)
+</code></pre>
+<p>To solve the schema I have implemented these join classes:</p>
+<pre><code>data class EAreteSheetWithParagraph(
+    @Embedded val sheet: EAreteSheet,
+    @Relation(
+        parentColumn = "id",
+        entityColumn = "arete_sheet_id"
+    )
+    val paragraph: List<EAreteSheetParagraphWithForm>
+)
+data class EAreteSheetParagraphWithForm(
+    @Embedded val paragraph: EAreteSheetParagraph,
+    @Relation(
+        parentColumn = "id",
+        entityColumn = "arete_sheet_paragraph_id"
+    )
+    val forms: List<EAreteSheetForm>
+)
+</code></pre>
+<p>This is the DAO implementation:</p>
+<pre><code>  @Transaction
+    @Query("SELECT * FROM arete_sheet")
+    suspend fun getSheetWithParagraphsAndForms(): List<EAreteSheetWithParagraph>
+</code></pre>
+<p>This is the mistake he gives me in the building phase:</p>
+<pre><code>app/build/generated/source/kapt/debug/it/ximplia/agri2000/model/db/dao/AreteSheetDAO_Impl.java:203: error: constructor EAreteSheetWithParagraph in class EAreteSheetWithParagraph cannot be applied to given types;
+              _item = new EAreteSheetWithParagraph();
+                      ^
+  required: EAreteSheet,List<EAreteSheetParagraphWithForm>
+  found: no arguments
+  reason: actual and formal argument lists differ in length
+app/build/generated/source/kapt/debug/it/ximplia/agri2000/model/db/dao/AreteSheetDAO_Impl.java:204: error: sheet has private access in EAreteSheetWithParagraph
+              _item.sheet = _tmpSheet;
+</code></pre>
+<p>I think that Room does not allow to resolve dependencies in cascade but I would like to know if someone was successful or if I made a mistake before changing the code.</p>
+ID: 46193198
+Body: <p>I have one column of type <em>nvarchar</em> that contain <em>Arabic characters</em> and we want to search <strong>complete string text</strong> in this column. </p>
+
+<p>I found some answers here like:</p>
+
+<pre><code>select Description from OldTable where Description like N'%[أ-ي]%'
+
+select Description from OldTable where Description does not contain 'Arabic characters'
+
+select Description from OldTable where Description contains 'Arabic characters'
+</code></pre>
+
+<p>which these kind of answers work great but just to find all strings which contain "an" specific Arabic <em>character</em> while we want to find complete exact Arabic String text in a column.</p>
+ID: 5029391
+Body: <p>I have a table where I need to have a _id column which is incremented. However I cannot use autoincrement due to the table having 3 primary keys. This is in SQLite, btw. The table is already populated with data and therefore I cannot just recreate the table.</p>
+
+<p>Is there a way to insert values from 1 to 148 in the _id column? </p>
+
+<p>We've already tried something like this:</p>
+
+<pre><code>UPDATE table1
+SET _id = (SELECT _id FROM table2)
+</code></pre>
+
+<p>table2 is a temp table which contains the values from 1 to 148. However this just updates all _id values to '1'..</p>
+
+<p>Any suggestions on how to solve this?</p>
+ID: 63036013
+Body: <p>I'm making a table which contains nested table:</p>
+<pre><code>create DOCUMENT as OBJECT (
+    DOC_ID NUMBER,
+    DESCRIPTION VARCHAR(1000));
+
+create type documents_t is table of DOCUMENT;
+
+create table projects (
+    ID NUMBER GENERATED ALWAYS AS IDENTITY ,
+    DOCUMENTS documents_t)
+    NESTED TABLE DOCUMENTS STORE AS documents_nested(
+        (PRIMARY KEY(nested_table_id, DOC_ID)) ORGANIZATION INDEX);
+</code></pre>
+<p>This works ok, but I can't seem to find how to make the nested table's primary key as identity column. any suggestions?
+Thanks</p>
+ID: 11454772
+Body: <p>I have 2 tables</p>
+
+<p><strong>Sleep_sessions</strong> [id, user_id, (some other values)]</p>
+
+<p><strong>Tones</strong> [id, sleep_sessions.id (FK), (some other values)]</p>
+
+<p>I need to select 10 sleep_sessions where user_id = 55 and where each sleep_session record has at least 2 tone records associated with it.</p>
+
+<p>I currently have the following;</p>
+
+<pre><code>SELECT `sleep_sessions`.*
+FROM (`sleep_sessions`)
+JOIN `tones` ON sleep_sessions.id = `tones`.`sleep_session_id`
+WHERE `user_id` = 55
+GROUP BY `sleep_sessions`.`id`
+HAVING count(tones.id) > 4
+ORDER BY `started` desc
+LIMIT 10
+</code></pre>
+
+<p>However I've noticed that count(tone.id) is basically the entire of the tones table and not the current sleep_session being joined</p>
+
+<p>Many thanks for your help,</p>
+
+<p>Andy</p>
+ID: 48780279
+Body: <p>As per my knowledge the only use of cursor is to pick values one by one from a stack for each <strong>fetch</strong></p>
+<p>In shell script same can be achieved using FOR or WHILE loop.</p>
+<p>Example:</p>
+<pre><code>while read ip;
+do
+echo $ip
+done < ./test.txt
+
+
+</code></pre>
+<p>(OR)</p>
+<pre><code>  IFS=$'\n'
+   for ip in $(cat ./test.txt)
+     do
+       echo "$ip"
+    done
+</code></pre>
+<p><strong>Here if test.txt has multiple lines then for one iteration one line will be loaded to varible</strong> ip .</p>
+<p>How to achieve same in mysql procedure without cursor and with using FOR (or) WHILE loop.</p>
+<p>Below is example of procedure in which cursor used. I want to apply solution in below procedure only.</p>
+<pre><code>   delimiter $$
+     create procedure Replace_URL_IP()
+    begin
+    declare finished varchar(20);
+    declare ip varchar(20);
+    declare c1 cursor for select SUBSTRING_INDEX(SUBSTRING_INDEX(SUBSTRING_INDEX(VALUE,'/',3),'//',-1),':',1) IP from rbt_parameters where PARAM like '%URL%' and VALUE like 'http%';
+   declare continue handler for NOT FOUND set finished=1;
+   open c1;
+   start_loop: loop
+       fetch c1 into ip;
+              update rbt_parameters set value=replace(value,ip,'127.0.0.1') where PARAM like '%URL%' and VALUE like 'http%';
+              if finished=1 then
+              leave start_loop;
+              end if;
+              end loop;
+  close c1;
+  end
+  $$
+</code></pre>
+ID: 38949758
+Body: <p>This is my entire page code. my page name is manage-video2.php
+In this code how can i display the record from database through select statement in my webpage. please any one can help me to find out the bug in this code and fix that bug. i rally great full to you. </p>
+
+<pre><code><?php
+   include('config.php');
+   session_start();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+<script>
+$("#sel1").change(function(){
+$.get("manage-video2.php?value="+$(this).val(),     function(data, status){
+$("#resultdiv").html(data);
+   });
+ });
+</script>
+</head>
+<body>
+    <div class="container pad20">
+        <div class="row">
+            <div class="col-md-12 col-lg-12">
+               <div class="panel panel-primary">
+                    <div class="panel-heading">Manage Videos
+ <div class="form-group">
+ <label for="sel1">Select list:</label>
+ <select class="form-control" id="sel1" name="sel1" data-style="btn-primary">
+    <option value="1">25 Records</option>
+    <option value="2">50 Records</option>
+    <option value="3">75 Records</option>
+    <option value="4">More than 100</option>
+ </select>
+             </div>
+        </div>
+          <div id="resultdiv">
+          <form method="POST" action="processor.php">
+
+         <table id="table1" class="table table-striped table-bordered" cellspacing="0" width="100%">
+             <thead>
+              <tr><th>Video Name</th></tr>
+             </thead>
+             <?php
+                 $access = $_SESSION['login'];
+                 if($access == "white"){
+                   if(isset($_GET['value'])){
+                     $sql = "SELECT * FROM videos ORDER BY id DESC LIMIT ".$_GET['value'];
+                   else{
+                    $sql = "SELECT * FROM videos ORDER BY id DESC";}
+                    $query = $conn->query($sql);
+                    $i=1;
+                    while ($row = $query->fetch(PDO::FETCH_ASSOC)){
+                    $video_name = $row['video_name'];
+                    echo "
+                    <tbody>
+                      <tr><td id='test10' class='text-center'><b>$video_name</b></td></tr>
+                      </tbody>";
+                       } $i++;
+                    }
+                    else {
+                       header ("location:index.php");
+                         }
+                    ?>
+            </table>
+            <!-- End data table -->
+       </form>
+     </div>
+    </div>
+   </div>
+ </div><!-- /.container -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+</body>
+</html>
+</code></pre>
+ID: 60457723
+Body: <p>Given a basic update like:</p>
+
+<pre><code>update [X]
+set A = @a
+  , B = @b
+</code></pre>
+
+<p>Is there a way, using a single UPDATE, to set A or B <em>individually</em>?</p>
+
+<p>The following will also update both fields, although it might show the desired intent. Such is <em>logically</em> valid and SQL Server will happily perform the update regardless of if the same value is supplied.</p>
+
+<pre><code>update [X]
+set A = CASE WHEN @a IS NOT NULL THEN @a ELSE A END -- could be "a more complex" rule
+  , B = CASE WHEN @b IS NOT NULL THEN @a ELSE B END
+</code></pre>
+
+<p>I know this can be handled by multiple UPDATE statements or Dynamic SQL.</p>
+
+<p>Is there another approach such that fields are <em>not</em> updated at all (logically or otherwise)?</p>
+
+<p>An argument could be made that if <em>any</em> value was to be set, the entire row has been modified, and thus an appropriate WHERE would be semantically equivalent to the request.</p>
+ID: 61638763
+Body: <p><strong>Table:</strong></p>
+
+<pre><code>+-----+------------+-------------+
+| Id  | DocumentNo | ParentCCID  |
++-----+------------+-------------+
+|  10 | CC001      | NULL        |
+|  20 | CC002      | CC001       |
+|  33 | CC003      | CC002       |
++-----+-------------+-------------+
+</code></pre>
+
+<p>Value passed to the query: <code>CC003</code></p>
+
+<p><strong>Expected Output:</strong></p>
+
+<pre><code>CC003
+CC002
+CC001
+</code></pre>
+
+<p><strong>Failed Attempt:</strong></p>
+
+<pre><code>select b2.documentno,b2.ParentCCID  from basicdetails  b1
+inner join basicdetails b2 on b1.documentno = b2.ParentCCID
+where b2.documentno='CC003'
+</code></pre>
+
+<p>Note: DocumentNo is unique primary key. ParentCCID could have null values if there is no parent record.</p>
+
+<p><strong>EDIT:</strong></p>
+
+<pre><code>create table basicdetails2
+  (
+    id int identity,
+    documentno varchar(30),
+    parentccid varchar(30)
+  )
+    insert into basicdetails2 values('CC001', null)
+    insert into basicdetails2 values('CC002', 'CC001')
+    insert into basicdetails2 values('CC003', 'CC002')
+    insert into basicdetails2 values('CC004', 'CC003')
+</code></pre>
+ID: 21164025
+Body: <p>I googled this issue so many times and could not find a correct answer. I really do not know is that only me facing this issue.</p>
+
+<p>Ok here is the issue.  I am using netbeans 7.4 which supports PHP only. (I removed java plugins). I need to insert a mysql query in a php code. Lets say it is a create table command.</p>
+
+<pre><code>CREATE TABLE users(
+forename VARCHAR(32) NOT NULL,
+surename VARCHAR(32) NOT NULL,
+username VARCHAR(32) NOT NULL UNIQUE,
+password VARCHAR(32) NOT NULL );
+</code></pre>
+
+<p>I am used to type a new command always in a new line,(Exactly shown in the above example.  i.e create table command in one line then forename, surnames in separate lines. ) but when I try to move my cursor to a new line (or press ENTER) netbeans adds ."" at the beginning of a new line which cannot be overcome.  Why is that?. (I have given a link below to refer the screenshot of the problem. [sorry I do not have enough reputations to upload images])In addition removing one double quote from the pair is also not possible and therefore I have to type the whole mysql query in one line which I really do not like to do.
+Any suggestions to avoid this problem?</p>
+
+<p>URL to image
+<a href="http://i1104.photobucket.com/albums/h331/dlgmu537/error_zps7e348a12.jpg" rel="nofollow">http://i1104.photobucket.com/albums/h331/dlgmu537/error_zps7e348a12.jpg</a></p>
+ID: 12922462
+Body: <p>I'm new at working on an as400 and I have a query the joins across 4 tables. The query itself is fine, it runs in STRSQL and displays the results.</p>
+<p>What I am in struggling with is getting the query to be able to run programmatically (it will eventually be run from a scheduled CL script).</p>
+<p>I tried have creating a physical file that contains the query running it with RUNQRY, but it simply displays the query itself, not the actual result set.</p>
+<p>Does anyone know what I am doing wrong?</p>
+<hr />
+<h2>UPDATE</h2>
+<p>Thanks everyone for the direction and the resources, with them I was able to reach my goal. In case it helps anyone, this is what I ended up doing (all of this was done in it's own library, ALLOCATE):</p>
+<ol>
+<li><p>Created a source physical file (using CRTSRCPF): QSQLSRC, and created a member named SQLLEAGSEA, with the type of TXT, that contains the SQL statement.</p>
+</li>
+<li><p>Created another source physical file: QCLSRC, and created a member named POPLEAGSEA, with the type of CLP, that changes the current library to ALLOCATE then runs the query using RUNSQLSTM (more detail on this below). Here is the actual command:</p>
+<p>RUNSQLSTM SRCFILE(QSQLSRC) SRCMBR(SQLLEAGSEA) COMMIT(*NONE) NAMING(*SYS)</p>
+</li>
+<li><p>Added the CLP to the scheduled jobs (using ADDJOBSCDE), running the following command:</p>
+</li>
+</ol>
+<p>CALL PGM(ALLOCATE/POPLEAGSEA)</p>
+<p>With regard to RUNSQLSTM, my research indicated that I wasn't going to be able to use this function, because it didn't support SELECT statements. What I didn't indicate in my question was what I needed to do with the the result - I was going to be inserting the resultant data into another table (had I done that I'm sure the help could have figured that out a lot quicker). So effectively, I wasn't going to be doing an SELECT, my end result is actually an INSERT. So my SQL statement (in SQLLEAGSEA) begins with:</p>
+<p>INSERT INTO
+ALLOCATE/LEAGSEAS</p>
+<p>SELECT
+...
+BLAH BLAH BLAH
+...</p>
+<p>From my research, I gather that RUNSQLSTM doesn't support SELECT because it doesn't have a mechanism to do anything with the results. Once I stopped taking baby steps and realized I needed to SELECT AND INSERT in the same statement, it solved my main problem.</p>
+<p>Thanks again everyone!</p>
+ID: 2781712
+Body: <p>How do I translate:</p>
+
+<pre><code>SELECT COUNT(*) AS `count`, `a` FROM `b` GROUP BY `a` ORDER BY `a`
+</code></pre>
+
+<p>into grails or gorm query?</p>
+ID: 3860291
+Body: <p>I would like to query back a list of threads, with each of the conversation showing the latest message <code>max(date)</code>, and a count of how many messages in the conversation <code>count(*), group by threadID</code>.</p>
+
+<p>Here's the SQL table</p>
+
+<pre><code>Message
+-------------
+messageID (int)
+subject (varchar)
+...
+date (date)
+threadID (guid)
+</code></pre>
+
+<p>How do I produce the following in one single query?  in a thread view like in Gmail?  </p>
+
+<p>Or is the data structure wrong?  Maybe I should denormalize the required data to a <code>Thread</code> table?  Make use of trigger to update the last message ID and count?</p>
+
+<p>Thanks!</p>
+
+<p><strong>update</strong>
+I also need the subject of the 'max([date])', and order the thread by the date of the last message, thank you!</p>
+ID: 20061086
+Body: <p>Good day. I am trying to create an internal trigger in SQL Server. I would like the trigger to execute based off of an updated text change within a column. I would like the column change to have conditions. For example, I want the trigger to activate when the (column name) changes from <code>Scheduled</code> to <code>Queued</code> or vice versa. If the column changes to <code>Complete</code> or to another text; I don't want the trigger to occur. </p>
+
+<p>My code is as follows. Thank you </p>
+
+<pre><code>ALTER TRIGGER [WIP].[Trigger] ON [WIP].[Roaster]
+AFTER INSERT, update, delete
+AS
+   if update (roastprofile)
+      select status
+      from wip.Roaster
+      where status = 'scheduled' and status != 'Complete' and status = 'Queued'
+
+      update controls.TriggerUpdate
+      set TriggerNumber = triggernumber + 1
+</code></pre>
+ID: 69655931
+Body: <p><a href="https://www.w3resource.com/sql-exercises/sql-retrieve-exercise-24.php" rel="nofollow noreferrer">SQL Basic Select Statement: Exercise-24 with Solution</a></p>
+<p>From the following table, write a SQL query to find the details of 1970 Nobel Prize winners. Order the result by subject, ascending except ‘Chemistry’ and ‘Economics’ which will come at the end of result set. Return year, subject, winner, country, and category.</p>
+<p><a href="https://i.stack.imgur.com/W9Jnl.png" rel="nofollow noreferrer"><img src="https://i.stack.imgur.com/W9Jnl.png" alt="enter image description here" /></a></p>
+<p>Solution</p>
+<pre><code>SELECT *
+FROM nobel_win
+WHERE year=1970
+ORDER BY
+ CASE
+    WHEN subject IN ('Economics','Chemistry') THEN 1
+    ELSE 0
+ END ASC,
+ subject,
+ winner;
+</code></pre>
+<p><a href="https://www.w3resource.com/sql-exercises/sql-retrieve-exercise-23.php" rel="nofollow noreferrer">SQL Basic Select Statement: Exercise-23 with Solution.</a>
+In this solution, <code>year</code> is in front of <code>DESC</code>. I'm confused. Does the order of <code>ASC</code>,<code>DESC</code> and the column title matter? Like the one in exercise 24, both <code>subject</code> and <code>winner</code> are put after <code>ASC</code>. Are they both in ascending order?</p>
+ID: 40854516
+Body: <p>I have a table that has more than 15k rows.</p>
+
+<p>The table has locationID, isEmpty, longitude and latitude fields.</p>
+
+<p>I want to calculate the distance between each point has isEmpty field = 1 and the others and insert the result into new table using Postgis.</p>
+
+<p>Please advise what is the best practice for writing sql statement executing this requirement</p>
+ID: 16124861
+Body: <p>I am trying to write a sql server update trigger for my "Blockbuster-like" movie company.  In my MOVIES table I have movie_id as the PK and another column called num_rented that keeps a total of how many times a movie is rented.  This total is done through my insert, delete and update triggers.  (I understand that there are far better ways to do this but my assignment specifically calls for this so please understand this point).  The CUSTOMER_RENTALS table has item_rental_id as the PK and movie_id from MOVIES is a FK.  </p>
+
+<p>I need an update trigger that will update the num_rentals column in MOVIES whenever an update is made to CUSTOMER_RENTALS.  For example, say movie_id 1 was input but that was an error and it was really movie_id 2.  I would want the num_rentals to reflect the update.  </p>
+
+<p>Here is what I have so far but I really don't know what to put in the SET portion to make this happen:</p>
+
+<pre><code>CREATE TRIGGER tr_num_rentals_update
+ON customer_rentals
+AFTER UPDATE
+AS
+BEGIN
+UPDATE m
+SET num_rentals = ??????
+FROM movies AS m
+INNER JOIN inserted as i on m.movie_id=i.movie_id;
+END;
+</code></pre>
+
+<p>I am thinking somehow I need to access the deleted table's values to restore the num_rental column to its previous value but I don't know how.  Thanks a billion in advance!  </p>
+ID: 9832279
+Body: <p>I'm using SQL Server 2008 and the following query to implement paged data retrieval from our JSF application, in below code i am <em>retrieving 25 rows</em> at a time sorted by the <em>default sort column in DESC order</em>.</p>
+
+<pre><code>SELECT * FROM
+    (
+        SELECT TOP 25 * FROM
+        (
+            SELECT TOP 25  ...... WHERE CONDITIONS
+            --ORDER BY ... DESC
+        )AS INNERQUERY  ORDER BY INNERQUERY.... ASC
+    )
+AS OUTERQUERY
+ORDER BY OUTERQUERY.... DESC
+</code></pre>
+
+<p>It works, but with one obvious flow. If the users request to see the <strong>last page</strong> and there are <strong>over 10 million records</strong> in table, then the <code>second TOP Query</code> will have to first <code>retrieve the 10 million</code> records and only then the <code>first top Query</code> will pick out the <code>Top 25</code> which will look like:</p>
+
+<pre><code>SELECT * FROM
+    (
+        SELECT TOP 25 * FROM
+        (
+            SELECT TOP 10000000  ...... WHERE CONDITIONS
+            --ORDER BY ... DESC
+        )AS INNERQUERY  ORDER BY INNERQUERY.... ASC
+    )
+AS OUTERQUERY
+ORDER BY OUTERQUERY.... DESC
+</code></pre>
+
+<p>I looked into replacing the above with ROW_NUMBER OVER(....) but seemingly i had the same issue where the second TOP statement will have to get the entire result and only then you can do a <code>where ROW_NUMBER between x and y</code>.</p>
+
+<p>Can you please point out my mistakes in the above approach and hints on how it can be optimized? </p>
+ID: 5422355
+Body: <p>I am doing this in my cshell script <code>sqlplus $ORA_UID/$ORA_PSWD @${SQL}test.sql ${DATA}${ext1}</code>thats trying to get output from test.sql script.. in my sql script i am dumping output to <code>spool &1</code> .. but when i run my script my files are blank i am not getting anything from database.. can someone tell what wrong with this</p>
+ID: 34085028
+Body: <p>I have a stored procedure called <code>Optimized_GetArticlePost</code> and I want to optimize it.</p>
+
+<p>Current stored procedure:</p>
+
+<pre><code>CREATE PROCEDURE [dbo].[Optimized_GetArticlePost]
+    (@PostID int)
+    --[Optimized_GetArticlePost]
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    //declare all the required variables..
+
+    -- LIST ALL ATTACHMENTS
+    SELECT [FileName]
+    FROM CS_PostAttachments
+    WHERE contenttype LIKE 'audio/mpeg'
+      AND FILENAME LIKE '%.mp3'
+      AND isremote = 1
+      AND postid = @Postid ------returns a seperate table
+
+    --GET THE FB FEED IMAGES FOR THIS  POST
+    SELECT ImageURL
+    FROM PostFBImageURL
+    WHERE PostID = @PostID------returns a seperate table
+
+    --GET STORY AT GLANCE DATA
+    SELECT
+        StoryImage, StoryContent, ALT
+    FROM
+        PostRelatedData
+    WHERE
+        PostID = @PostID------returns a seperate table
+
+    --GET POST REFERENCES
+    SELECT ReferenceData
+    FROM PostReferences
+    WHERE PostID = @PostID------returns a seperate table
+END
+</code></pre>
+
+<p>From the above stored procedure, each and every <code>select</code> statement returns a table.. which I don't want and want to eliminate</p>
+
+<p>Optimized stored procedure:</p>
+
+<pre><code>CREATE PROCEDURE [dbo].[Optimized_GetArticlePost]
+    (@PostID int)
+--[Optimized_GetArticlePost] 715049
+AS
+BEGIN
+    ------------------------------------------------------------
+    ----Declare variable table...
+    DECLARE @Temp TABLE (FileName nvarchar(MAX),
+                         ImageURL VARCHAR(MAX),
+                         StoryImage nvarchar(MAX),
+                         StoryContent nvarchar(MAX),
+                         ALT nvarchar(MAX),
+                         ReferenceData nvarchar(MAX) )
+
+    SET NOCOUNT ON;
+
+    -- LIST ALL ATTACHMENTS
+    INSERT INTO @Temp (FileName)
+        SELECT [FileName]
+        FROM CS_PostAttachments
+        WHERE contenttype LIKE 'audio/mpeg'
+          AND FILENAME LIKE '%.mp3'
+          AND isremote = 1
+          AND postid = @Postid
+
+    --GET THE FB FEED IMAGES FOR THIS POST
+    INSERT INTO @Temp (ImageURL)
+        SELECT ImageURL
+        FROM PostFBImageURL
+        WHERE PostID = @PostID
+
+    --GET STORY AT GLANCE DATA
+    INSERT INTO @Temp (StoryImage,StoryContent,ALT)
+        SELECT StoryImage, StoryContent, ALT
+        FROM PostRelatedData
+        WHERE PostID = @PostID
+
+    --GET POST REFERENCES
+    INSERT INTO @Temp (ReferenceData)
+        SELECT ReferenceData
+        FROM PostReferences
+        WHERE PostID = @PostID
+
+    SELECT * FROM @postDate
+END
+</code></pre>
+
+<p>In the above optimized stored procedure, I insert the data into a table variable and select from that temp table at once at the end..</p>
+
+<p>So, my question: is this the right way to optimize the stored procedure or not..OR want suggestions on how to optimize in this situation.</p>
+
+<p>Thanks in advance</p>
+ID: 38390010
+Body: <p>I have two tables which are:</p>
+
+<p><strong>retailoutlets:</strong> </p>
+
+<pre><code>idretailoulets (PK),
+cities_idcities,
+Mall_idMalls,
+outletName,
+BrandId(fk).
+</code></pre>
+
+<p><strong>Brand:</strong> </p>
+
+<pre><code>BrandId(PK),
+BrandName,
+companyURL.
+</code></pre>
+
+<p>Each brand can have multiple outlet in the retail outlet table. i already insert the brand name by sort the unique data from the outlet name then i insert to the brandname.
+Now, i wanted to insert the BrandID to the retail outlets table by referring to the brand table</p>
+
+<p>Can someone tell me how to deal with these? thank you</p>
+
+<p><a href="https://i.stack.imgur.com/7mX0w.png" rel="nofollow noreferrer"><img src="https://i.stack.imgur.com/7mX0w.png" alt="in this table i wanted to put the brand id, referring the outlet name, because each brand have several outlet name and in the brand table, the id of each brand already assigned"></a></p>
+
+<p>[in this table i wanted to put the brand id, referring the outlet name, because each brand have several outlet name and in the brand table, the id of each brand already assigned</p>
+ID: 59263323
+Body: <p>I am trying to import xbrl file into Postgres via arelle. It generates the following sql:</p>
+
+<pre><code>WITH row_values (report_id, document_id, xml_id, xml_child_seq, source_line, parent_datapoint_id, aspect_id, context_xml_id, entity_identifier_id, period_id, aspect_value_selection_id, unit_id, is_nil, precision_value, decimals_value, effective_value, value) AS
+(
+  VALUES (3150993::bigint, 3150994::bigint, NULL, '/1/5', 36::integer, NULL::bigint, 22904::bigint, 'c-01', 3151029::bigint, 3151079::bigint, 3162474::bigint, 3150995::bigint, FALSE::boolean, NULL, '0', 1580::double precision, '1580'),
+         (3150993, 3150994, NULL, '/1/6', 37, NULL, 22979, 'c-01', 3151029, 3151079, 3162474, NULL, FALSE, NULL, NULL, NULL, '011X0082'),
+  -- more values here
+         (3150993, 3150994, NULL, '/1/7700166', 12475343, NULL, 22625, 'c-387173', 3151076, 3151079, 3254880, NULL, FALSE, NULL, NULL, NULL, '2017-05-01')
+), insertions AS (
+   INSERT INTO data_point (report_id, document_id, xml_id, xml_child_seq, source_line, parent_datapoint_id, aspect_id, context_xml_id, entity_identifier_id, period_id, aspect_value_selection_id, unit_id, is_nil, precision_value, decimals_value, effective_value, value)
+   SELECT report_id, document_id, xml_id, xml_child_seq, source_line, parent_datapoint_id, aspect_id, context_xml_id, entity_identifier_id, period_id, aspect_value_selection_id, unit_id, is_nil, precision_value, decimals_value, effective_value, value
+  FROM row_values v
+  RETURNING datapoint_id, document_id, xml_child_seq
+)
+SELECT datapoint_id, document_id, xml_child_seq
+FROM insertions;
+</code></pre>
+
+<p>How <code>with</code>, <code>insert into</code> and multiple select statements can live in single instruction (there is no one <code>;</code>)?</p>
+ID: 61352996
+Body: <p>As an example let's say I want to save the lines of code I've written on specific days of different months in a MySQL database using Hibernate. On the 5th of Janurary, I write 100 lines of code. I have not previously written any lines of code on this day, so it simply inserts the data.</p>
+
+<p>A year passes and it's again the 5th of January. I write 50 lines of code this day, and I try to insert it into the database. The ID of day 5 and month 1 already exists, so it can't insert the data. In this case I would like it to simply add the lines of code the the already existing row, so it now says:</p>
+
+<pre><code>DAY.      MONTH.      LOC.
+5.        1.          150.
+</code></pre>
+
+<p>What I'm currently doing is that every time I want to insert new data, I'm first making a <code>SELECT</code> query to check if the row already exists. If it does I create an <code>UPDATE</code> statement, otherwise I just create an <code>INSERT</code> statement. I'm working with a lot of data and have noticed that the operations involving my database are starting to take a long time. Therefore, I was wondering if there is a better, more efficient way to do this? Help is much appreciated. Thank you.</p>
+ID: 14682369
+Body: <blockquote>
+  <p><strong>Possible Duplicate:</strong><br>
+  <a href="https://stackoverflow.com/questions/14639604/calling-a-stored-procedure-in-toad">CALLING A STORED PROCEDURE IN TOAD</a>  </p>
+</blockquote>
+
+
+
+<p>I am given a function in Oracle as i have shown below.However i could not make it run.</p>
+
+<pre><code>FUNCTION GetAdres (pCif        NUMBER,
+                    pAddressno NUMBER DEFAULT 0,
+                   pAdrSerino NUMBER ,
+                    pRAdres      OUT T_ADRES%ROWTYPE,
+                   pErrCode      OUT NUMBER,
+                   pErrMes      OUT VARCHAR2
+                     )
+</code></pre>
+ID: 38957167
+Body: <p>I am having an issue getting a record produced if my count = 0.</p>
+
+<p>Basically my query is counting logons based on some criteria, but if there has never been a logon for a specific customerID I still want it to show as 0.</p>
+
+<p>I have tried IFNULL on the count but with no joy.</p>
+
+<pre><code>SELECT
+    CUSTOMERID,
+    CASE
+    WHEN STATUSCODE = 600 THEN 'Successful Logon'
+    ELSE 'Unsuccessful Logon'
+    END as LogonStatus,
+    COUNT( * ) COUNTOFACCOUNTS
+
+FROM
+    SCEMEA.TABLENAME
+WHERE
+    CUSTOMERID in ('"+join(Parameters!CustomerID.Value, "','")+"')
+    AND (Cast(DATETIME as Date) >= '"& Format(Parameters!FromDate.Value, "yyyy-MM-dd") & "'
+    AND Cast(DATETIME as Date) <= '" & Format(Parameters!ToDate.Value, "yyyy-MM-dd") & "')
+    AND COMPONENTDESCRIPTION = 'RandomText'
+    AND METHOD = 'RandomText'
+
+GROUP BY
+    CUSTOMERID,
+    CASE
+        WHEN STATUSCODE = 600 THEN 'Successful Logon'
+        ELSE 'Unsuccessful Logon'
+    END
+
+ORDER BY
+CUSTOMERID ASC
+</code></pre>
+
+<p>Please let me know if you need anymore information, any help would be appreciated. </p>
+
+
+
+#API pripojeni
+# Nastav OpenAI API klíč
+openai.api_key = os.getenv("OPENAI_API_KEY", "YOUR_OPENAI_API_KEY")
+
+# FastAPI application
+app = FastAPI()
+
+
+# Model for API response
+class OutputData(BaseModel):
+    id: int
+    kvoeficient: float
+    odpoved: str
+
+
+# Load questions from JSON file
+def load_questions_from_json():
+    try:
+        with open(question_file, 'r', encoding='utf-8') as file:
+            return json.load(file)
+    except Exception as e:
+        print(f"Error loading questions: {e}")
+        return []
+
+
+# Load only relevant tables for the given question ID
+def load_relevant_tables(question_id: int) -> str:
+    try:
+        with open(table_file, "r", encoding="utf-8") as file:
+            lines = file.readlines()
+
+        relevant_tables = []
+        capture = False  # Flag to capture lines
+        for line in lines:
+            if f"Question ID: {question_id}" in line:
+                capture = True  # Start capturing
+                continue  # Skip the question ID line itself
+            elif "Question ID:" in line:  # Stop capturing when another ID appears
+                break
+            if capture:
+                relevant_tables.append(line.strip())
+
+        return "\n".join(relevant_tables) if relevant_tables else "No relevant table definitions available."
+
+    except FileNotFoundError:
+        return "No additional table definitions available."
+
+
+# Select a random question
+def pick_random_question():
+    questions = load_questions_from_json()
+    if not questions:
+        return None
+    return random.choice(questions)
+
+
+# API endpoint to generate full database schema
+import re
+
+
+@app.post("/process-random-question", response_model=OutputData)
+def process_random_question():
+    question = pick_random_question()
+
+    if not question or "body" not in question:
+        print("⚠️ ERROR: No valid question found in dataset!")
+        return {
+            "id": -1,
+            "question": "⚠️ No valid question found in dataset.",
+            "kvoeficient": 0,
+            "odpoved": "⚠️ No valid schema generated."
+        }
+
+    print(f"📌 Random Question ID: {question['id']}")  # ✅ Pouze ID otázky v konzoli
+
+    # Load only relevant tables
+    tables_context = load_relevant_tables(question["id"])
+    print(f"📂 Relevant Tables:\n{tables_context}")
+
+    # OpenAI API request
+    chat_response = openai.chat.completions.create(
+        model="gpt-4",
+        messages=[
+            {"role": "system", "content": (
+                "You are an AI assistant that generates SQL database schemas. "
+                "Your response MUST ONLY contain valid SQL CREATE TABLE statements, "
+                "without any additional explanation or comments. "
+                "If multiple tables are needed, use FOREIGN KEY constraints to link them. "
+                "Do not include any additional text, disclaimers, or explanations."
+            )},
+            {"role": "user", "content": question['body'] +
+                                        "\n\nProvide only SQL CREATE TABLE statements, nothing else."}
+        ]
+    )
+
+    # Extract OpenAI response
+    odpoved = chat_response.choices[0].message.content
+    print(f"💬 OpenAI Response:\n{odpoved}")
+
+    # ✅ **Vylepšená detekce tabulek pomocí regexu**
+    sql_schemas = re.findall(r"CREATE TABLE\s+\w+\s*\(.*?\);", odpoved, re.DOTALL)
+    odpoved = "\n\n".join(sql_schemas) if sql_schemas else "⚠️ No valid schema generated."
+
+    # ✅ **Oprava: Kvoeficient je pouze 1 nebo 0**
+    kvoeficient = 1 if len(
+        sql_schemas) > 0 else 0  # **Pokud se vygenerovalo aspoň jedno `CREATE TABLE`, dáváme 1, jinak 0**
+
+    return {
+        "id": question['id'],
+        "question": question['body'],  # ✅ Otázka se zobrazí správně
+        "kvoeficient": kvoeficient,  # ✅ Pouze `1` nebo `0`
+        "odpoved": odpoved.strip()
+    }
+
+
+# Start FastAPI server
+def start_api():
+    uvicorn.run(app, host="127.0.0.1", port=8000)
+
+
+# Fetch question and response from API
+def get_question_and_response():
+    try:
+        response = requests.post("http://127.0.0.1:8000/process-random-question")
+        if response.status_code == 200:
+            return response.json()
+        else:
+            return {
+                "id": -1,
+                "question": "⚠️ API Error: Generated test question.",
+                "kvoeficient": 0,
+                "odpoved": "⚠️ API Error: Generated test schema:\n"
+                           "CREATE TABLE users (\n    id INT PRIMARY KEY,\n    name VARCHAR(255)\n);"
+                           "\nCREATE TABLE orders (\n    id INT PRIMARY KEY,\n    user_id INT, FOREIGN KEY (user_id) REFERENCES users(id)\n);"
+            }
+    except requests.exceptions.ConnectionError:
+        return {
+            "id": -1,
+            "question": "⚠️ API not running! Generating test question: How to create a schema for an online store?",
+            "kvoeficient": 0,
+            "odpoved": "⚠️ API not running! Generated test schema:\n"
+                       "CREATE TABLE products (\n    id INT PRIMARY KEY,\n    name VARCHAR(255),\n    price DECIMAL(10,2)\n);"
+                       "\nCREATE TABLE customers (\n    id INT PRIMARY KEY,\n    name VARCHAR(255),\n    email VARCHAR(255)\n);"
+        }
+
+
+# Interactive mode
+def interactive_mode():
+    while True:
+        print("\n🔹 Press '1' to generate a question and answer or 'q' to quit:")
+        choice = input("👉 ")
+
+        if choice == "1":
+            response = get_question_and_response()
+            print("\n📌 Random Question:")
+            print(f"ID: {response['id']}")
+            print(f"Question: {response.get('question', 'Unknown question')}")
+            print("\n🔹 Generated Database Schema:")
+            print(response['odpoved'])
+            print(f"\n🔹 Kvoeficient: {response['kvoeficient']}")
+
+        elif choice.lower() == "q":
+            print("\n👋 Exiting program...")
+            os._exit(0)  # Exit program
+
+        else:
+            print("\n❌ Invalid choice, try again.")
